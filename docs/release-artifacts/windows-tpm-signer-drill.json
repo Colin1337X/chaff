@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Asia/Seoul",
+  "result": "pass",
+  "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+  "platform": {
+    "windowsBuild": "10.0.26200",
+    "node": "26.13.1",
+    "tpmFamily": "2.0",
+    "manufacturer": "AMD",
+    "provider": "Microsoft Platform Crypto Provider",
+    "providerReportedHardwareFlag": true
+  },
+  "scope": "Disposable synthetic Windows fixture with stock Chaff server entry point, loopback listener, app E: and separate guard F: on NTFS",
+  "sealing": {
+    "method": "TPM-backed RSA-2048 OAEP-SHA-256 wrapping",
+    "seedBytes": 32,
+    "sealedBytes": 256,
+    "privateExportDenied": true,
+    "independentlyOpenedProviderContext": true,
+    "unsealMatchedOriginalBytes": true,
+    "firstEpoch": 2,
+    "originalPinVerified": true,
+    "firstSignedAdmissionVerified": true
+  },
+  "restart": {
+    "separateWindowsProviderProcess": true,
+    "separateChaffProcess": true,
+    "missingSeedRefusedBeforeListen": true,
+    "unsealedMatchingSeed": true,
+    "matchedExistingWinnerReceiptAndCiphertext": true,
+    "hostRebootExercised": false
+  },
+  "recovery": {
+    "mechanism": "Operator-only AES-256-GCM escrow bound to the original public pin, using independent recovery material",
+    "originalWrappingKeyRemoved": true,
+    "originalKeyAbsent": true,
+    "replacementKeyOnSamePhysicalTpm": true,
+    "replacementKeyRejectedOldBlob": true,
+    "unsealedMatchingSeed": true,
+    "previousWinnerReverified": true,
+    "pinUnchanged": true,
+    "newlySignedAdmissionVerifiedAtEpoch": 3,
+    "guardRetainedThroughKeyLossAndMatchedAtPublication": true,
+    "differentPhysicalTpmExercised": false
+  },
+  "boundaries": {
+    "measuredBootOrPCRPolicy": false,
+    "plaintext": "Synthetic provision file and brief ACL-protected runtime file. Chaff signs ML-DSA-87 in software after startup.",
+    "installedPilot": "Existing WSL deployment key, storage, and services were outside the drill."
+  },
+  "cleanup": {
+    "bothTemporaryWindowsTpmKeysRemoved": true,
+    "syntheticDatabasesAndSeedFilesRemoved": true
+  },
+  "fixtureSha256": {
+    "tpmWrap": "10f15771a96a7f298c6d9441707cd1f5d8dec95c18f572b0257ea5424a794740",
+    "fixture": "deb3a70a55c489a67a4e24adbfe03edf844a53c37fb627cf324f2dba5bba3bf6",
+    "resetHelpers": "b6d17c833a1e1c2b5f87b30fd7099af40ef5a901f1dab7e9fb3e8cb6cb0ce059"
+  }
+}

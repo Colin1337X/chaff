@@ -1,0 +1,462 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Asia/Seoul",
+  "result": "pass",
+  "revision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+  "installation": {
+    "scope": "Persistent private pilot on the operator’s Windows/WSL2 host, synthetic data only",
+    "origin": "https://localhost:28443",
+    "endpoints": [
+      "127.0.0.1:8787",
+      "127.0.0.1:28443"
+    ],
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "node": "26.13.1",
+    "sqlite": "3.54.1",
+    "caddy": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+    "serviceUnits": [
+      {
+        "name": "chaff-pilot.service",
+        "fragment": "/etc/systemd/system/chaff-pilot.service",
+        "sha256": "15d00b4f69a9a010fda17dcbb632a919a8f69154968b40802052646422381fbb"
+      },
+      {
+        "name": "chaff-pilot-proxy.service",
+        "fragment": "/etc/systemd/system/chaff-pilot-proxy.service",
+        "sha256": "36dece9dd127ca8304ff298c79ff2dd72eca4940e9ea26e79f90f104c96198d7"
+      },
+      {
+        "name": "chaff-pilot-guard.service",
+        "fragment": "/etc/systemd/system/chaff-pilot-guard.service",
+        "sha256": "f5c46dce8f9a5394a11e7d409238fea6a0a67bab4ad88e000b4b16d9c7bf908f"
+      }
+    ],
+    "roles": {
+      "chaffpilot": 997,
+      "chaffpilot-proxy": 994,
+      "chaffpilot-backup": 993,
+      "chaffpilot-restore": 992,
+      "nobody": 65534,
+      "root": 0
+    },
+    "ingress": "Caddy HTTPS using a private CA, loopback only. Caddy and app enabled under systemd; current Windows session holds WSL open.",
+    "caddyConfigSha256": "a3cd650f456796f18b0e1d0cf91582a7bb0a807b343e2783a94efa99386a07d5",
+    "certificateSha256": "61a5e8bb9864928d797a692ff5a9e90808d9273502f0cedcea8dec1a775ab301",
+    "wslDistroDisk": "C: (Windows disk 2); WSL ext4 app, export, quarantine and restore role paths",
+    "guardBackingDisk": "F: (Windows disk 1); persistent NTFS file containing separate ext4 loop volume",
+    "WindowsHostGuardAcl": "Windows operator and local SYSTEM only (inheritance disabled)",
+    "pinAndEscrow": "Live pin and seed on the guard volume, separate root-owned escrow on F: outside the guard image and app rollback",
+    "filePermissions": {
+      "app": {
+        "uid": 997,
+        "gid": 985,
+        "mode": "600"
+      },
+      "guard": {
+        "uid": 997,
+        "gid": 985,
+        "mode": "600"
+      },
+      "rawGuard": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "600"
+      },
+      "runtimeSeed": {
+        "uid": 997,
+        "gid": 985,
+        "mode": "600"
+      },
+      "escrow": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "600"
+      },
+      "restoreDir": {
+        "uid": 992,
+        "gid": 982,
+        "mode": "700"
+      },
+      "vault": {
+        "uid": 993,
+        "gid": 982,
+        "mode": "2750"
+      },
+      "exportDir": {
+        "uid": 997,
+        "gid": 983,
+        "mode": "750"
+      }
+    },
+    "humanOperatorSignOff": "pending outside this machine report"
+  },
+  "copyControl": {
+    "snapshots": [
+      {
+        "label": "before-freeze",
+        "bytes": 663552,
+        "sha256": "72d734091359d2cd4b5c46058fd0daaedbe22c9d71a4136fe0bf2881424d90e1",
+        "matchingInstallationIdCounterAndDigest": true,
+        "guardCounter": 2,
+        "exportMode": {
+          "uid": 997,
+          "gid": 983,
+          "mode": "640"
+        },
+        "quarantineMode": {
+          "uid": 993,
+          "gid": 982,
+          "mode": "640"
+        },
+        "disposition": "removed from quarantine after verification"
+      },
+      {
+        "label": "frozen-source",
+        "bytes": 671744,
+        "sha256": "3d740d7041f3ac1a1a0e4135648dd57e291b3e4e720604a153197e3f73874588",
+        "matchingInstallationIdCounterAndDigest": true,
+        "guardCounter": 3,
+        "exportMode": {
+          "uid": 997,
+          "gid": 983,
+          "mode": "640"
+        },
+        "quarantineMode": {
+          "uid": 993,
+          "gid": 982,
+          "mode": "640"
+        },
+        "disposition": "removed from quarantine after verification"
+      },
+      {
+        "label": "published-winner",
+        "bytes": 720896,
+        "sha256": "1df2ee46a78ca178d689f8136c2835d386b3bf7ba137cb28618b685e92dd5ae3",
+        "matchingInstallationIdCounterAndDigest": true,
+        "guardCounter": 4,
+        "exportMode": {
+          "uid": 997,
+          "gid": 983,
+          "mode": "640"
+        },
+        "quarantineMode": {
+          "uid": 993,
+          "gid": 982,
+          "mode": "640"
+        },
+        "disposition": "removed from quarantine after verification"
+      },
+      {
+        "label": "retained-current",
+        "bytes": 712704,
+        "sha256": "68d3b2e5888035b6cbdcfc4ac3a0577b6c0a7328f0ebeb146ed93a8c380310c0",
+        "matchingInstallationIdCounterAndDigest": true,
+        "guardCounter": 4,
+        "exportMode": {
+          "uid": 997,
+          "gid": 983,
+          "mode": "640"
+        },
+        "quarantineMode": {
+          "uid": 993,
+          "gid": 982,
+          "mode": "640"
+        },
+        "disposition": "retained as the single current app-only recovery snapshot"
+      }
+    ],
+    "testClones": [
+      {
+        "label": "stale-open",
+        "snapshotName": "before-freeze",
+        "cleaned": true
+      },
+      {
+        "label": "matched-frozen",
+        "snapshotName": "frozen-source",
+        "cleaned": true
+      },
+      {
+        "label": "stale-frozen",
+        "snapshotName": "frozen-source",
+        "cleaned": true
+      },
+      {
+        "label": "missing-guard",
+        "snapshotName": "published-winner",
+        "cleaned": true
+      },
+      {
+        "label": "missing-object",
+        "snapshotName": "published-winner",
+        "cleaned": true
+      },
+      {
+        "label": "matched-published",
+        "snapshotName": "published-winner",
+        "cleaned": true
+      }
+    ],
+    "accessTests": [
+      {
+        "user": "chaffpilot",
+        "check": "read quarantined app backup",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-proxy",
+        "check": "read quarantined app backup",
+        "result": "denied"
+      },
+      {
+        "user": "nobody",
+        "check": "read quarantined app backup",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-restore",
+        "check": "overwrite quarantined app backup",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-backup",
+        "check": "read live app",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-backup",
+        "check": "read live guard",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-backup",
+        "check": "read live signer seed",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-backup",
+        "check": "read raw guard backing image",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-proxy",
+        "check": "read live app",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-proxy",
+        "check": "read live guard",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-proxy",
+        "check": "read live signer seed",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-proxy",
+        "check": "read raw guard backing image",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-restore",
+        "check": "read live app",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-restore",
+        "check": "read live guard",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-restore",
+        "check": "read live signer seed",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-restore",
+        "check": "read raw guard backing image",
+        "result": "denied"
+      },
+      {
+        "user": "nobody",
+        "check": "read live app",
+        "result": "denied"
+      },
+      {
+        "user": "nobody",
+        "check": "read live guard",
+        "result": "denied"
+      },
+      {
+        "user": "nobody",
+        "check": "read live signer seed",
+        "result": "denied"
+      },
+      {
+        "user": "nobody",
+        "check": "read raw guard backing image",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot",
+        "check": "read raw guard backing image",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-backup",
+        "check": "read operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-proxy",
+        "check": "read operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot-restore",
+        "check": "read operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot",
+        "check": "read operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "user": "nobody",
+        "check": "read operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "user": "chaffpilot",
+        "check": "read assigned signer seed",
+        "result": "allowed"
+      }
+    ],
+    "refusedRestores": [
+      {
+        "label": "stale pre-freeze app with frozen live guard",
+        "migrationExit": 1,
+        "serviceExit": 1,
+        "upstream": "closed",
+        "ingress": "closed",
+        "liveGuardUnchanged": true
+      },
+      {
+        "label": "stale frozen app with published live guard",
+        "migrationExit": 1,
+        "serviceExit": 1,
+        "upstream": "closed",
+        "ingress": "closed",
+        "liveGuardUnchanged": true
+      },
+      {
+        "label": "missing app",
+        "migrationExit": 1,
+        "serviceExit": 1,
+        "upstream": "closed",
+        "ingress": "closed",
+        "liveGuardUnchanged": true
+      },
+      {
+        "label": "missing guard",
+        "migrationExit": 1,
+        "serviceExit": 1,
+        "upstream": "closed",
+        "ingress": "closed",
+        "liveGuardUnchanged": true
+      },
+      {
+        "label": "incomplete published app with missing winning object",
+        "migrationExit": 1,
+        "serviceExit": 1,
+        "upstream": "closed",
+        "ingress": "closed",
+        "liveGuardUnchanged": true
+      }
+    ],
+    "verifiedRestores": [
+      {
+        "label": "matched frozen app",
+        "startupValidatedWithIngressClosed": true,
+        "proxy": true,
+        "expectedLock": 423,
+        "oldRead": 423,
+        "oldWrite": 423,
+        "ownerRecovery": 200,
+        "peerRecovery": 403
+      },
+      {
+        "label": "matched published app",
+        "startupValidatedWithIngressClosed": true,
+        "proxy": true,
+        "epoch": 2,
+        "sameReceipt": true,
+        "deliveriesAndCiphertextVerified": true,
+        "oldRead": 409,
+        "oldWrite": 409
+      },
+      {
+        "label": "serving app after guard volume remount and service restart",
+        "epoch": 2,
+        "proxy": true,
+        "sameReceipt": true,
+        "deliveriesAndCiphertextVerified": true,
+        "sameGuardState": true
+      }
+    ],
+    "sidecarsWhileServing": {
+      "app": [
+        "db",
+        "-wal",
+        "-shm"
+      ],
+      "guard": [
+        "db",
+        "-wal",
+        "-shm"
+      ]
+    },
+    "rollbackJournalObserved": false,
+    "stageStorage": "SQLite app tables and WAL; no separate stage staging path configured",
+    "retention": "One current app-only manual export retained until next approved export or pilot retirement. Older quarantine snapshots and verification copies removed.",
+    "actualBackupConfiguration": "Manual service export to restricted directory and backup-role copy to quarantine; no pilot backup timer, replica, or VM snapshot job provisioned.",
+    "deviceCopies": "Two operator-controlled synthetic actors generated in harness memory, sessions logged out; no export or retained token",
+    "deletionScope": "Enumerated pilot paths and active database state. Free SQLite pages and host storage remanence are outside the claim.",
+    "proxy": {
+      "noCacheModule": true,
+      "noStoreApiResponses": 62,
+      "pathProbes": {
+        "app.db": 400,
+        "app.db-wal": 400,
+        "app.db-shm": 400,
+        "app.db-journal": 400,
+        "guard.db": 400,
+        "before-freeze.db": 400,
+        "quarantine/before-freeze.db": 400,
+        "operator.seed": 400,
+        "guard.ext4": 400,
+        "operator-escrow/operator.seed": 400
+      },
+      "guardContinuouslyCurrentDuringRejectedRestores": true
+    }
+  },
+  "servingAfterDrill": true,
+  "windowsHostChecks": {
+    "siteHttp": 200,
+    "bootstrapHttp": 200,
+    "httpsListeningAddresses": [
+      "127.0.0.1"
+    ],
+    "caSha256": "61a5e8bb9864928d797a692ff5a9e90808d9273502f0cedcea8dec1a775ab301",
+    "guardAclInheritanceDisabled": true,
+    "guardAclAllowedRoles": [
+      "Windows deployment operator",
+      "Local SYSTEM"
+    ],
+    "appDisk": 2,
+    "guardDisk": 1
+  }
+}

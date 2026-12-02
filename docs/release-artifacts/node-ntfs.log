@@ -1,0 +1,126 @@
+✔ D18 startup binds the configured operator to the installation and rejects missing or substituted keys (7379.0417ms)
+▶ T04 guarded account and session lifecycle
+  ✔ startup requires a deliberate, matching schema and guard pair (1919.1486ms)
+  ✔ bootstrap is same-session resumable, Origin and CSRF gate mutations (65.3544ms)
+  ✔ registration verifies the reserved genesis, RP, and UV and commits once (406.3961ms)
+  ✔ login requires password plus a session-scoped one-use verified assertion (909.369ms)
+  ✔ device binding uses the service deadline and account-only sessions cannot read archives (109.4572ms)
+  ✔ expired challenges and expired step-up are denied using service time (549.5707ms)
+  ✔ signed credential changes require freshness, keep a passkey and revoke all sessions (1518.4923ms)
+  ✔ login admission persists account and IP attempt limits across restart (1536.3782ms)
+  ✔ a guard mismatch prevents serving instead of recreating database state (384.4952ms)
+✔ T04 guarded account and session lifecycle (7422.8705ms)
+✔ T15 the database mailbox rejects excess work and resumes normal admission (2973.1335ms)
+ℹ {"admitted":128,"rejected":128,"elapsedMs":12,"eventLoopP95Ms":0.000511,"rssBeforeBytes":113020928,"rssAfterBytes":114110464}
+✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable (5485.8705ms)
+﹣ T15 full archive, competing migrations and sustained service capacity (0.1278ms) # Set CHAFF_TEST_FULL_CAPACITY=1
+﹣ T15 per-device staging quota rejects overflow while the peer can still stage (0.1634ms) # Set CHAFF_TEST_FULL_CAPACITY=1
+﹣ T15 real OS exhaustion on a disposable bounded filesystem leaves the source frozen (0.037ms) # Supply a new bounded tmpfs fixture with CHAFF_TEST_ENOSPC_DIR
+✔ T08/T12 complete ready candidates elect exactly one durable winner (6909.8884ms)
+✔ T08/T12 an expired emergency candidate can resume or replace once while the source stays frozen (6280.0523ms)
+✔ T10/T11 a quarantined stale app backup cannot start against the current guard (4030.7343ms)
+✔ T10 abrupt service exit after an acknowledged freeze preserves the lock (4760.0482ms)
+▶ T10 interruption at each guarded freeze commit boundary preserves the expected startup gate
+  ✔ before-guard (4193.8965ms)
+  ✔ after-guard (4077.2986ms)
+  ✔ before-app (4001.6913ms)
+  ✔ after-app (4703.7148ms)
+✔ T10 interruption at each guarded freeze commit boundary preserves the expected startup gate (16978.3465ms)
+▶ T10 publication crash preserves either a frozen source or a complete winner and its deliveries
+  ✔ before-app (6222.5625ms)
+  ✔ after-app (7374.5089ms)
+✔ T10 publication crash preserves either a frozen source or a complete winner and its deliveries (13597.6511ms)
+▶ T10 stage writes survive crashes at mutation and commit boundaries
+  ✔ put (5475.2633ms)
+  ✔ recovery/row (7415.1736ms)
+  ✔ recovery/deliver (7568.6554ms)
+  ✔ recovery/ready (7306.4814ms)
+✔ T10 stage writes survive crashes at mutation and commit boundaries (37543.5965ms)
+▶ T10 retired reference, object, delivery and row cleanup resumes after a crash
+  ✔ refs before-commit (11036.5271ms)
+  ✔ refs after-commit (11021.0517ms)
+  ✔ objects before-commit (11564.0655ms)
+  ✔ objects after-commit (10992.6422ms)
+  ✔ deliveries before-commit (11074.5227ms)
+  ✔ deliveries after-commit (11413.9451ms)
+  ✔ rows before-commit (11587.3669ms)
+  ✔ rows after-commit (10511.8225ms)
+✔ T10 retired reference, object, delivery and row cleanup resumes after a crash (89203.2699ms)
+▶ T10 expired uploads and abandoned candidates resume cleanup after a crash
+  ✔ expired upload before-commit (4511.5065ms)
+  ✔ abandoned candidate at startup before-commit (6634.0596ms)
+  ✔ expired upload after-commit (4636.0586ms)
+  ✔ abandoned candidate at startup after-commit (6097.6379ms)
+✔ T10 expired uploads and abandoned candidates resume cleanup after a crash (21880.0002ms)
+✔ S09 operator restore drill keeps stale or incomplete copies offline and restores the verified current archive (13212.9554ms)
+ℹ {"copyInventory":[{"kind":"before-freeze","bytes":532480,"sha256":"fdb8929c1a3dee8565b377d10d8383c9359bcf24c7f8a9add995edfc53891b84","counter":1},{"kind":"frozen-source","bytes":540672,"sha256":"900a7e3c70c00c90ddb6e5c36effc035f03c68d0cef99e077f7ebb1a37fbd677","counter":2},{"kind":"published-winner","bytes":671744,"sha256":"57d85d75528f8ef8738dd78ffd19f40417a0a444388ee56cede562a7bc13e3f1","counter":3}],"workingCopies":[{"kind":"reject-old-open","from":"before-freeze.db"},{"kind":"matched-frozen","from":"frozen-source.db"},{"kind":"reject-old-frozen","from":"frozen-source.db"},{"kind":"reject-missing-guard","from":"published-winner.db"},{"kind":"reject-missing-object","from":"published-winner.db"},{"kind":"matched-winner","from":"published-winner.db"}],"guardCounters":[1,2,3],"separateGuardDevice":true,"checkpointWhileReaderHeld":{"busy":1,"log":139,"checkpointed":126},"checkpointAfterStop":"ok","quarantine":"private app-only snapshots","keyMaterial":"guard-volume only","oldTickets":"locked or stale","verifiedRestoreEpochs":[1,2]}
+▶ T05 enrollment, guarded invitation, welcome and revocation
+  ✔ lookup is exact and an accepted invite publishes only a valid D16 commitment (1006.8912ms)
+  ✔ account-only enrollment checks the exact deadline, identity and both approved keys (301.4479ms)
+  ✔ same-epoch welcome binds the active account, roster and recipient (259.0903ms)
+  ✔ revocation atomically freezes key access, invalidates sessions and persists history (869.7182ms)
+✔ T05 enrollment, guarded invitation, welcome and revocation (4227.532ms)
+✔ T05 browser worker installs guarded roots and detects conflicting vault writers (4326.8569ms)
+✔ T11 freeze closes both member subscriptions and rejects replay of old HTTP tickets (4154.6154ms)
+✔ T11 Caddy serves no object from upstream writers still held when an emergency freeze commits (3208.0338ms)
+ℹ {"wedgedWriters":1,"appStatesAtWriterClose":[1,1],"lastReleaseToFreezeAckMs":82}
+✔ T06 staged cells and attachments publish atomically under their original author (3558.4737ms)
+✔ T09 frozen source and durable readback reject corruption and preserve signed records and dummies (8296.0164ms)
+✔ T07 a signed normal answer freezes the exact accepted source and survives restart (3789.2666ms)
+✔ T07 a stalled normal replacement requires a fresh signed offer and peer acceptance (4076.0013ms)
+✔ T14 a complete signed reset status survives slow session lookup (13100.3125ms)
+✔ T14 the static asset allowlist serves the hashed build under a restrictive CSP (2193.9194ms)
+✔ T14 WS subscriptions authenticate the origin, CSRF, scope and session (2748.9547ms)
+✔ modules expose the contracted entry points (141.9112ms)
+✔ the browser transport rejects route traversal before fetching (0.4994ms)
+✔ entry files are inert in Node imports and add no process listeners (7.2481ms)
+✔ T10 full release-matrix evidence remains open (0.055ms) # TODO
+✔ T11 full release-matrix evidence remains open (0.0436ms) # TODO
+✔ T13 full release-matrix evidence remains open (0.0256ms) # TODO
+✔ T16 full release-matrix evidence remains open (0.0255ms) # TODO
+✔ tooling uses the approved exact runtime and dependency pins (3.0958ms)
+✔ tooling exposes local build and test commands without starting a service (0.3527ms)
+✔ build entry points are the planned local browser entries (0.2762ms)
+✔ the local proxy binds both HTTPS and its HTTP redirect to loopback (1.057ms)
+▶ rejected browser inputs leave the last validated output intact
+  ✔ rejects ../server/example.js in main (116.3952ms)
+  ✔ rejects ../../test/example.js in crypto-worker (88.6272ms)
+  ✔ requires both entry mappings in the HTML template (216.8666ms)
+✔ rejected browser inputs leave the last validated output intact (595.2283ms)
+✔ built static UI references local main, CSS, and worker assets (3.3707ms)
+✔ static entry markup has keyboard-readable status and no inline executable code (0.6805ms)
+✔ static views contain truthful disabled controls and no seeded data (0.5682ms)
+✔ D18 rejects admission substitutions and accepts later publication after an on-time admission (34.4732ms)
+✔ T04 Argon2id matches RFC 9106 section 5.3 with secret and associated data (4.9096ms)
+✔ T04 fixed production profile preserves exact Unicode and uses fresh salts (750.774ms)
+✔ T04 malformed secrets and unsupported stored profiles fail before hashing (90.7942ms)
+✔ T04 Argon2 admission accepts two active jobs and eight queued jobs (595.9169ms)
+✔ T13 uniform rejection uses inclusive bounds and discards the biased tail (0.3965ms)
+✔ T13 reservation bounds bytes, rolling attempts, retries and clock regression (0.6018ms)
+✔ T05 full genesis fingerprint anchors signed, paginated membership and historical keys (59.123ms)
+✔ T05 rejects substituted anchors and keys, revoked issuers, and gaps (63.1492ms)
+✔ T02 Context byte layout matches the independent field-by-field golden value (1.5862ms)
+✔ T02 codec rejects bytes with a wrong header, unexpected tail or truncated field (0.3455ms)
+✔ T02 UTF-8 preserves BOM, scalar values and distinct canonical spellings (1.1172ms)
+✔ T02 only declared own data fields and bounded dense lists are encodable (0.325ms)
+✔ T02 D16 BootstrapCommit, receipt, worker and invite finish have the amended wire layout (1.0009ms)
+✔ T02 D17 carries the exact challenge expiry and binds typed command payloads (0.2809ms)
+✔ public errors reveal only the code and wire-safe retry behavior (0.0891ms)
+✔ T01 RFC 8452 C.2, 0-byte plaintext and empty AAD (1.7626ms)
+✔ T01 RFC 8452 C.2, 8-byte plaintext and 1-byte AAD (0.5688ms)
+✔ T01 NIST ACVP ML-KEM-1024 key generation, encapsulation and decapsulation (8.0124ms)
+✔ T01 NIST ACVP ML-DSA-87 external pure randomized signature and rejection (23.6257ms)
+✔ T01 SHA3-512 known answer and HKDF/HMAC parity with Node crypto (1.818ms)
+✔ T03 immutable authorship survives a new root, sender, archive and epoch (43.6527ms)
+✔ T03 chunk keys and authentication bind each context field and the purpose (21.6548ms)
+✔ T03 a valid tag does not authorize malformed cell padding or mismatched inner IDs (16.6957ms)
+✔ T03 delivery binds the issued transition, signer, recipient key and wrap AAD (77.767ms)
+✔ T03 normal root and confirmation match independently encoded Node crypto inputs (4.3676ms)
+ℹ tests 107
+ℹ suites 0
+ℹ pass 100
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 4
+ℹ duration_ms 298083.6575

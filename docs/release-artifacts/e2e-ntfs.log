@@ -1,0 +1,11 @@
+
+> chaff@0.1.0 test:e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ok 1 test\e2e\workflows.spec.js:137:1 › T16 browser welcome, cooperative rotation and offline emergency adoption (40.1s)
+  ok 2 test\e2e\workflows.spec.js:322:1 › T13 cover rotates eligible conversations and shares its rolling budget across real tabs (2.3s)
+
+  2 passed (56.2s)

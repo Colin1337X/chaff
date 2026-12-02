@@ -1,0 +1,11 @@
+# Release checks hash these files byte for byte across platforms.
+/.node-version -text
+/package.json -text
+/package-lock.json -text
+/playwright.config.js -text
+/migrations/** -text
+/ops/** -text
+/scripts/** -text
+/src/** -text
+/test/** -text
+/docs/release-artifacts/** -text

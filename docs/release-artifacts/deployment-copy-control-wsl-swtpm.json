@@ -1,0 +1,392 @@
+{
+  "testDate": "2026-11-19",
+  "revision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+  "scope": "Disposable local loopback deployment using synthetic data and numeric Linux identities",
+  "environment": {
+    "distro": "Ubuntu 26.04.1 LTS",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "node": "26.13.1",
+    "sqlite": "3.54.1",
+    "caddy": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+    "swtpm": "0.10.1",
+    "tpm2Tools": "5.7",
+    "appAndBackup": "WSL ext4 root",
+    "guard": "separate ext4 loop device",
+    "runtimeSeed": "tmpfs",
+    "isolatedNetworkWithLoopbackOnly": true,
+    "role": {
+      "service": 31041,
+      "proxy": 31042,
+      "backup": 31043,
+      "restore": 31044,
+      "ordinary": 31045,
+      "operator": 31046
+    }
+  },
+  "copyControl": {
+    "result": "pass in local rehearsal",
+    "accessModes": {
+      "appDirectory": {
+        "uid": 31041,
+        "gid": 31041,
+        "mode": "700"
+      },
+      "guardDirectory": {
+        "uid": 31041,
+        "gid": 31041,
+        "mode": "700"
+      },
+      "appDB": {
+        "uid": 31041,
+        "gid": 31041,
+        "mode": "600"
+      },
+      "guardDB": {
+        "uid": 31041,
+        "gid": 31041,
+        "mode": "600"
+      },
+      "exportDirectory": {
+        "uid": 31041,
+        "gid": 31043,
+        "mode": "750"
+      },
+      "quarantineDirectory": {
+        "uid": 31043,
+        "gid": 31044,
+        "mode": "2750"
+      },
+      "restoreWorkspace": {
+        "uid": 31044,
+        "gid": 31044,
+        "mode": "700"
+      },
+      "signerEscrow": {
+        "uid": 31046,
+        "gid": 31046,
+        "mode": "600"
+      },
+      "signerRuntime": {
+        "uid": 31041,
+        "gid": 31041,
+        "mode": "600"
+      },
+      "tpmStateDirectory": {
+        "uid": 31046,
+        "gid": 31046,
+        "mode": "700"
+      },
+      "publicBuildPin": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "644"
+      },
+      "proxyDirectory": {
+        "uid": 31042,
+        "gid": 31042,
+        "mode": "700"
+      }
+    },
+    "authorization": [
+      {
+        "check": "proxy reads runtime signer seed",
+        "result": "denied"
+      },
+      {
+        "check": "backup reads operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "check": "service reads operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "check": "restore reads operator signer escrow",
+        "result": "denied"
+      },
+      {
+        "check": "backup reads sealed TPM object",
+        "result": "denied"
+      },
+      {
+        "check": "service reads swtpm state",
+        "result": "denied"
+      },
+      {
+        "check": "service reads its runtime signer seed",
+        "result": "allowed"
+      },
+      {
+        "check": "service reads quarantined snapshot",
+        "result": "denied"
+      },
+      {
+        "check": "proxy reads quarantined snapshot",
+        "result": "denied"
+      },
+      {
+        "check": "ordinary identity reads quarantined snapshot",
+        "result": "denied"
+      },
+      {
+        "check": "restore overwrites quarantined snapshot",
+        "result": "denied"
+      },
+      {
+        "check": "backup reads live app DB",
+        "result": "denied"
+      },
+      {
+        "check": "backup reads live guard DB",
+        "result": "denied"
+      },
+      {
+        "check": "restore reads live guard DB",
+        "result": "denied"
+      },
+      {
+        "check": "restore reads live app DB",
+        "result": "denied"
+      },
+      {
+        "check": "proxy reads live app DB",
+        "result": "denied"
+      },
+      {
+        "check": "ordinary identity reads live app DB",
+        "result": "denied"
+      }
+    ],
+    "inventory": [
+      {
+        "name": "before-freeze",
+        "bytes": 516096,
+        "sha256": "139a9abd74e0d4dc9997987f44908ebc76cdeecb3c7f5e8b7c55a218768b6b27",
+        "counter": 1,
+        "exportAccess": {
+          "uid": 31041,
+          "gid": 31043,
+          "mode": "640"
+        },
+        "quarantineAccess": {
+          "uid": 31043,
+          "gid": 31044,
+          "mode": "640"
+        },
+        "exactInstallationIdCounterAndDigestMatch": true,
+        "disposition": "export removed after transfer; quarantine deleted with fixture"
+      },
+      {
+        "name": "frozen-source",
+        "bytes": 524288,
+        "sha256": "5f713bd7429b708a6c9c669f6083be16eedc028e30d076f9b7d79b3942501eb4",
+        "counter": 2,
+        "exportAccess": {
+          "uid": 31041,
+          "gid": 31043,
+          "mode": "640"
+        },
+        "quarantineAccess": {
+          "uid": 31043,
+          "gid": 31044,
+          "mode": "640"
+        },
+        "exactInstallationIdCounterAndDigestMatch": true,
+        "disposition": "export removed after transfer; quarantine deleted with fixture"
+      },
+      {
+        "name": "published-winner",
+        "bytes": 647168,
+        "sha256": "6bc9720ea141978cbb60348e18dd3b0703fe48332a9d716607791f73e0a7f4e4",
+        "counter": 3,
+        "exportAccess": {
+          "uid": 31041,
+          "gid": 31043,
+          "mode": "640"
+        },
+        "quarantineAccess": {
+          "uid": 31043,
+          "gid": 31044,
+          "mode": "640"
+        },
+        "exactInstallationIdCounterAndDigestMatch": true,
+        "disposition": "export removed after transfer; quarantine deleted with fixture"
+      }
+    ],
+    "workingClones": [
+      {
+        "from": "before-freeze",
+        "clone": "old-open",
+        "disposition": "deleted with fixture"
+      },
+      {
+        "from": "frozen-source",
+        "clone": "matched-frozen",
+        "disposition": "deleted with fixture"
+      },
+      {
+        "from": "frozen-source",
+        "clone": "old-frozen",
+        "disposition": "deleted with fixture"
+      },
+      {
+        "from": "published-winner",
+        "clone": "missing-guard",
+        "disposition": "deleted with fixture"
+      },
+      {
+        "from": "published-winner",
+        "clone": "missing-object",
+        "disposition": "deleted with fixture"
+      },
+      {
+        "from": "published-winner",
+        "clone": "matched-winner",
+        "disposition": "deleted with fixture"
+      }
+    ],
+    "stages": "active and retired archive state lives in app SQLite; no standalone stage path",
+    "liveSidecars": {
+      "app": [
+        "db",
+        "-wal",
+        "-shm"
+      ],
+      "guard": [
+        "db",
+        "-wal",
+        "-shm"
+      ]
+    },
+    "rollbackJournalObserved": false,
+    "proxy": {
+      "productionReverseProxyStanza": true,
+      "deploymentTemplateAdaptation": "isolated loopback, private TLS and HTTP redirects disabled",
+      "cacheHandlersConfigured": false,
+      "apiResponsesWithNoStoreAndNoAge": 51,
+      "pathProbes": {
+        "before-freeze.db": 400,
+        "frozen.db": 400,
+        "app.db": 400,
+        "app.db-wal": 400,
+        "app.db-shm": 400,
+        "app.db-journal": 400,
+        "guard.db": 400,
+        "operator.seed": 400,
+        "sealed.priv": 400,
+        "quarantine/before-freeze.db": 400
+      },
+      "closedIngressAtAllRefusedStartups": true
+    },
+    "refusal": [
+      {
+        "label": "pre-freeze app with live guard",
+        "migrationExit": 1,
+        "startupExit": 1,
+        "upstreamListening": false,
+        "ingressListening": false
+      },
+      {
+        "label": "frozen app with current guard",
+        "migrationExit": 1,
+        "startupExit": 1,
+        "upstreamListening": false,
+        "ingressListening": false
+      },
+      {
+        "label": "missing app",
+        "migrationExit": 1,
+        "startupExit": 1,
+        "upstreamListening": false,
+        "ingressListening": false
+      },
+      {
+        "label": "missing guard",
+        "migrationExit": 1,
+        "startupExit": 1,
+        "upstreamListening": false,
+        "ingressListening": false
+      },
+      {
+        "label": "incomplete app with missing winning object",
+        "migrationExit": 1,
+        "startupExit": 1,
+        "upstreamListening": false,
+        "ingressListening": false
+      },
+      {
+        "label": "current pair without unsealed signer seed",
+        "migrationExit": null,
+        "startupExit": 1,
+        "upstreamListening": false,
+        "ingressListening": false
+      },
+      {
+        "label": "replacement swtpm cannot load original sealed seed",
+        "migrationExit": null,
+        "startupExit": 1,
+        "upstreamListening": false,
+        "ingressListening": false
+      }
+    ],
+    "epochChecks": [
+      {
+        "clone": "matched-frozen",
+        "archive": "locked epoch 1",
+        "oldRead": 423,
+        "oldWrite": 423,
+        "ownerRecovery": 200,
+        "peerRecovery": 403
+      },
+      {
+        "clone": "matched-winner after original swtpm restart",
+        "archive": "epoch 2 winner",
+        "sameReceipt": true,
+        "deliveriesAndCiphertextVerified": true,
+        "oldRead": 409,
+        "oldWrite": 409
+      },
+      {
+        "clone": "matched-winner after authorized escrow and reseal",
+        "archive": "epoch 2 winner",
+        "sameReceipt": true,
+        "deliveriesAndCiphertextVerified": true
+      }
+    ],
+    "backupRetention": "fixture lifetime only",
+    "externalJobsSnapshotsOrReplicas": "none configured for fixture",
+    "deviceCopies": "synthetic device keys and signed requests held in test process memory only",
+    "cloneAndVolumeDisposition": "deleted on exit including the temporary guard image, TPM state and TLS files",
+    "deletionScope": "fixture names and mounts only"
+  },
+  "tpm": {
+    "result": "pass in simulator",
+    "observed": [
+      "original swtpm sealed the Chaff ML-DSA-87 seed and returned it byte-identically",
+      "original swtpm restart unsealed the same seed without using escrow as the startup input",
+      "replacement swtpm TPM2_Load rejected the original sealed object on integrity",
+      "operator escrow resealed on replacement swtpm; same built pin and signed epoch 2 winner verified through Caddy"
+    ],
+    "browserWebAuthnBoundToSimulator": false,
+    "serverWebAuthn": {
+      "fixture": "T04 auth lifecycle with its primary ES256 credential generated by swtpm",
+      "registration": "verified",
+      "login": "verified",
+      "freshVerification": "verified",
+      "invalidOriginAndMissingUv": "rejected",
+      "successfulTests": 10,
+      "simulatorSignatures": 9,
+      "userVerification": "UV flags generated by the harness",
+      "attestation": "none"
+    },
+    "plaintextHandling": "temporary provision, service-owned tmpfs at runtime, and operator-only escrow in disposable ext4",
+    "signer": "Chaff ML-DSA-87 software signing with TPM seal/unseal of its 32-byte seed",
+    "bootMeasurementPolicy": "not exercised",
+    "productionHardwareOrNonExportabilityClaim": false
+  },
+  "fixtureScriptsSha256": {
+    "run.sh": "7c9c36a8969be259d38c5c289c2940ff6e358f8c7b3e9523555ec548ec18bf46",
+    "drill.mjs": "7ec4ab44f1fdda9c2ac7b4c0f4bca625f863c2d2b11b87fe98b98b597369271d",
+    "swtpm-auth.mjs": "7fbbd5b71dd675a4d3b90a419e8f6a5fe630abd291bad65c37261fca869bb0dd"
+  }
+}

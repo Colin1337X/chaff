@@ -1,0 +1,30 @@
+{
+  "name": "chaff",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.13.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node src/server/main.js",
+    "test": "node --test test/unit test/integration test/scaffold",
+    "test:scaffold": "node --test test/scaffold",
+    "test:unit": "node --test test/unit",
+    "test:integration": "node --test test/integration",
+    "test:e2e": "playwright test",
+    "test:release": "node scripts/release-check.mjs"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@simplewebauthn/server": "14.1.0",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "esbuild": "0.28.2"
+  }
+}

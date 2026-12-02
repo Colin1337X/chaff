@@ -1,0 +1,211 @@
+{
+  "collectedOn": "2026-11-19",
+  "currentSourceManifest": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+  "provenance": {
+    "reconstructedSourceManifests": {
+      "nodeRegressionAndRestore": "e371ca96a3fd42ec3c03022e1659d342dbcc6652cae92bd1546466ca07cbd6d5",
+      "capacityRun": "900d0cee77d80c26ca68a3f6fc5f5fec03cb517866581bdcd57f8af48295cf54"
+    },
+    "method": "Recomputed the release-check file manifest after reversing the documented post-run changes in memory. Both resulting SHA-256 digests matched the earlier recorded manifests.",
+    "comparedFixtureRevisions": "The regression and current revisions differ only by removal of the local T10 scaffold TODO. The capacity-to-current changes are limited to the listed tests, test helpers and restore instructions. The capacity workload and monitor inputs are byte-identical. The shared service fixture retains its default behavior, and the child-spawn extraction adds support for pre-listener crashes.",
+    "pathsChangedSinceCapacity": [
+      "ops/README.md",
+      "test/helpers/crash-service.js",
+      "test/helpers/mutation-crash-hook.js",
+      "test/helpers/service.js",
+      "test/integration/crash.test.js",
+      "test/scaffold/modules.test.js"
+    ],
+    "runtimeAndFixtureConfigManifestSha256": "6237cf049bcfa9edc082316a06a9c97c0bd6c79fb897088b79fbfc67cf4b127a",
+    "runtimeManifestScope": "src, migrations, scripts, package.json, package-lock.json, .node-version, playwright.config.js",
+    "browserPilotRevisionBridge": {
+      "previous": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+      "current": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "changed": [
+        {
+          "file": "src/client/api.js",
+          "previous": "020d18191e3066fca933f685e390021f51099c05d8054d9049da972aefd5239d",
+          "current": "3de9816b9eb03ca272fc4aeaa9cb2211870d4ff27748273f0c72186a2ba89197"
+        },
+        {
+          "file": "src/client/crypto-worker.js",
+          "previous": "49f906f34e028517620d838d25d61b8c6f0e5f510885f42250bbe7d8fcb6ded5",
+          "current": "509f674d4456874c4c5f4dcf175c9fb11fbdd3cacc78d4d8b72271c22f40d2d2"
+        }
+      ],
+      "method": "Reversed the two documented client fetch edits in memory and rebuilt the release-check file manifest. This reproduced the previously verified source revision.",
+      "gateScope": "Secure client fetch options only. Original receipts and operator approval retain their actual tested revision."
+    }
+  },
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "caddy": "2.11.9",
+    "playwright": "1.65.1",
+    "sqlite": "3.54.1",
+    "pinLockSha256": "c456bf18d05d9c499c1b0e4f8dd196bec42e1e26b88c7b75df92a001c5e71d7c"
+  },
+  "platforms": {
+    "ntfs": {
+      "os": "Windows 11 Pro x64 build 26200",
+      "chrome": "157.0.8103.52",
+      "storage": "App E: NTFS, separate guard F: NTFS for restore"
+    },
+    "ext4": {
+      "os": "Ubuntu 26.04 x64 on WSL2 kernel 6.6.87.2",
+      "chrome": "Chrome for Testing 158.0.8127.18",
+      "storage": "App on ext4 root, separate scratch loop ext4 guard for restore"
+    }
+  },
+  "runs": {
+    "node-restore": {
+      "sourceRevision": "e371ca96a3fd42ec3c03022e1659d342dbcc6652cae92bd1546466ca07cbd6d5",
+      "commands": {
+        "ntfs": "node --test --test-concurrency=1 test/unit test/integration test/scaffold",
+        "ext4": "npm test"
+      },
+      "exitCode": 0,
+      "passedPerPlatform": 100,
+      "capacityPresetsSkippedPerPlatform": 3,
+      "knownTodosAtRun": [
+        "T10",
+        "T11",
+        "T13",
+        "T16"
+      ],
+      "artifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        }
+      ]
+    },
+    "virtual-browser": {
+      "sourceRevision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+      "command": "npm run test:e2e",
+      "exitCode": 0,
+      "passedPerPlatform": 2,
+      "authenticator": "Chromium CDP virtual CTAP2",
+      "artifacts": [
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ]
+    },
+    "full-capacity": {
+      "sourceRevision": "900d0cee77d80c26ca68a3f6fc5f5fec03cb517866581bdcd57f8af48295cf54",
+      "command": "CHAFF_TEST_FULL_CAPACITY=1, then node --test test/integration/capacity.test.js on both filesystem fixture roots",
+      "exitCode": 0,
+      "passedPerPlatform": 4,
+      "standaloneOsPresetSkippedInMainRun": true,
+      "artifacts": [
+        {
+          "path": "release-artifacts/capacity-ntfs.jsonl",
+          "sha256": "a81fca69dc7bd8e27e240ea8c74a65c7bcaea78185e855a7feb0dae97c6fb0a0"
+        },
+        {
+          "path": "release-artifacts/capacity-ext4.jsonl",
+          "sha256": "6fcf29301bfe4ee9d2f1fc427d6bae738a6b6b23ea94387a0d098d58f7dac2ad"
+        }
+      ],
+      "standaloneOsProbe": {
+        "filesystem": "32 MiB Linux tmpfs",
+        "volumeBytes": 33554432,
+        "fillerBytesAtEnospc": 32468992,
+        "exitCode": 0,
+        "artifacts": [
+          {
+            "path": "release-artifacts/enospc-ext4.jsonl",
+            "sha256": "5af7fafd6978833859e7a5af18abec22244b56f7ff9f98f4b9c44f8e56599853"
+          },
+          {
+            "path": "release-artifacts/restore-enospc-ext4.jsonl",
+            "sha256": "480dfc983db29354852fafbf86be5bc1164a19db13471ccd925ae7b8313681b2"
+          }
+        ]
+      }
+    },
+    "windows-platform-probe": {
+      "date": "2026-11-19",
+      "command": "tpmtool.exe getdeviceinformation, WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable, NCryptOpenStorageProvider, dsregcmd user-state check and Chrome capability query",
+      "artifact": {
+        "path": "release-artifacts/windows-tpm.json",
+        "sha256": "d8d0c44851cbe7482da43fd3610dec3c89d0e74e08bc6b9cd0d80be9254fa7bb"
+      },
+      "scope": "Availability and provider access"
+    },
+    "windows-hello-drill": {
+      "date": "2026-11-19",
+      "sourceRevision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+      "exitCode": 0,
+      "command": "Interactive Chrome loopback Chaff drill with Windows Hello, followed by the corrected fresh-verification fixture and server-side verification",
+      "scope": "Interactive Windows Hello registration, sign-in and fresh verification for one synthetic Chaff account",
+      "artifact": {
+        "path": "release-artifacts/windows-hello-drill.json",
+        "sha256": "eadc22ea82995712a0d578cab0b6cefd762c1568e3815ab60f9ad572ebbdef71"
+      }
+    },
+    "deployment-copy-control-wsl-swtpm": {
+      "date": "2026-11-19",
+      "sourceRevision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+      "exitCode": 0,
+      "command": "Isolated WSL2 deployment drill with production src/server/main.js, the ops/Caddyfile reverse proxy stanza, operator SQLite export and restore, swtpm/tpm2-tools, and a TPM-signing variant of the T04 account integration",
+      "scope": "Disposable local deployment rehearsal only. No managed pilot deployment or native browser TPM was used.",
+      "artifact": {
+        "path": "release-artifacts/deployment-copy-control-wsl-swtpm.json",
+        "sha256": "abfbacd3a21f6e33fef18ce5758423646fd3239b9fa482c084fbd0eae23bb6bc"
+      }
+    },
+    "deployed-pilot-copy-control": {
+      "date": "2026-11-20",
+      "sourceRevision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+      "exitCode": 0,
+      "command": "Private WSL2 systemd pilot using installed src/server/main.js and Caddy ingress, operator-controlled SQLite snapshots and restore clones, and guard-volume remount",
+      "scope": "Installed private WSL2 pilot on the operator workstation with synthetic data and loopback HTTPS",
+      "artifact": {
+        "path": "release-artifacts/pilot-copy-control.json",
+        "sha256": "c4e0d5af887de2f786f87b4ba807ca3ffc8c81fa9eeeeda1c540c25fc43988d8"
+      },
+      "operatorSignOff": {
+        "path": "release-artifacts/pilot-copy-control-operator-signoff.json",
+        "sha256": "a46ba4ac628f4a885b6ad67e58207b1e3ecc2f5eb04f6a17066d78ddf019b28d"
+      }
+    },
+    "deployed-pilot-browser-t16": {
+      "date": "2026-11-20",
+      "sourceRevision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "command": "Playwright 1.65.1 pinned browser contexts against the installed Caddy HTTPS pilot, plus native Chrome Windows Hello and read-only server UV verification",
+      "exitCode": 0,
+      "scope": "Core T16 pilot workflow, native Windows Hello, keyboard and zoom, and capability matrix including WebKit limits",
+      "artifact": {
+        "path": "release-artifacts/pilot-browser-t16.json",
+        "sha256": "dfcef24323fc45498252325c4c532b4d41cbe872510f15d25388e91ec40efdac"
+      }
+    },
+    "physical-windows-tpm-signer-seed": {
+      "date": "2026-11-20",
+      "sourceRevision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "exitCode": 0,
+      "command": "Disposable Windows NTFS fixture using Microsoft Platform Crypto Provider RSA-OAEP hardware wrapping, stock Chaff startup and admission, and independent encrypted operator escrow",
+      "scope": "Physical Windows TPM 2.0, process restart and recovery to another wrapping key on the same physical TPM",
+      "artifact": {
+        "path": "release-artifacts/windows-tpm-signer-drill.json",
+        "sha256": "5459f0db26730383f8ead9ddc7cf02ec63918c5aebb0ea70def9a0a43ab5b817"
+      }
+    }
+  },
+  "publishedCryptoFixture": {
+    "path": "test/fixtures/crypto-vectors.json",
+    "sha256": "fbc1626afdb46951eaa5811e9a03b322044951ec8aff38942ca7390c1d5a5cab"
+  },
+  "narrative": "../release-evidence.md"
+}

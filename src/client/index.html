@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="relay">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="crypto-worker" content="__CRYPTO_WORKER_URL__">
+    <title>Chaff</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="__MAIN_JS__"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#inbox" aria-label="Chaff home">
+        <span class="wordmark-icon" data-icon="brand" aria-hidden="true"></span>
+        <span>Chaff<span class="wordmark-period">.</span></span>
+      </a>
+      <div class="header-tools">
+        <span class="preview-label"><span class="status-dot" aria-hidden="true"></span>Development</span>
+        <button class="appearance-trigger" type="button" aria-haspopup="dialog" aria-controls="appearance">
+          <span data-icon="appearance" aria-hidden="true"></span>Appearance<span class="trigger-chevron" data-icon="chevron-down" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <nav class="site-nav" aria-label="Workspace">
+      <a href="#inbox" data-screen="inbox" aria-current="page"><span data-icon="inbox" aria-hidden="true"></span><span>Inbox</span></a>
+      <a href="#account" data-screen="account"><span data-icon="person" aria-hidden="true"></span><span>Account</span></a>
+      <a href="#devices" data-screen="devices"><span data-icon="devices" aria-hidden="true"></span><span>Devices</span></a>
+      <a href="#protection" data-screen="protection"><span data-icon="shield" aria-hidden="true"></span><span>Protection</span></a>
+      <a href="#cover" data-screen="cover"><span data-icon="activity" aria-hidden="true"></span><span>Cover traffic</span></a>
+    </nav>
+    <main id="app" class="page-shell">
+      <h1>Private conversations</h1>
+      <p>Opening Chaff…</p>
+    </main>
+    <footer class="site-footer">
+      <span class="synthetic-notice"><span data-icon="info" aria-hidden="true"></span>Development · synthetic data only</span>
+      <span class="footer-status" role="status" aria-live="polite">Signed out</span>
+    </footer>
+    <dialog id="appearance" class="appearance-dialog" aria-labelledby="appearance-heading">
+      <header class="appearance-header">
+        <div>
+          <h2 id="appearance-heading">Appearance</h2>
+          <p>Choose a layout for this browser.</p>
+        </div>
+        <form method="dialog">
+          <button class="close-button" type="submit" aria-label="Close appearance"><span data-icon="close" aria-hidden="true"></span></button>
+        </form>
+      </header>
+      <fieldset class="theme-options">
+        <legend class="visually-hidden">Workspace theme</legend>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="relay" checked aria-labelledby="theme-relay" aria-describedby="theme-relay-description">
+          <span class="theme-thumbnail" data-preview="relay" aria-hidden="true"><span></span></span>
+          <span><strong id="theme-relay">Relay</strong><small id="theme-relay-description">Dark workspace with side navigation</small></span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="paper" aria-labelledby="theme-paper" aria-describedby="theme-paper-description">
+          <span class="theme-thumbnail" data-preview="paper" aria-hidden="true"><span></span></span>
+          <span><strong id="theme-paper">Paper</strong><small id="theme-paper-description">Light layout with tabs and a reading pane</small></span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="terminal" aria-labelledby="theme-terminal" aria-describedby="theme-terminal-description">
+          <span class="theme-thumbnail" data-preview="terminal" aria-hidden="true"><span></span></span>
+          <span><strong id="theme-terminal">Terminal</strong><small id="theme-terminal-description">Compact console with a stacked inbox</small></span>
+        </label>
+      </fieldset>
+    </dialog>
+  </body>
+</html>

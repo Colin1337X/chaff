@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-19",
+  "sourceRevision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+  "platform": "Windows 11 Pro x64 build 26200 / NTFS",
+  "node": "v26.13.1",
+  "browser": "157.0.0.0",
+  "scope": "Interactive Windows Hello registration, sign-in and fresh verification for one synthetic Chaff account",
+  "providerEvidence": {
+    "provider": "Windows Hello",
+    "testerConfirmedInitialPrompts": true,
+    "testerConfirmedBothRetryPrompts": true,
+    "attestation": "none",
+    "serverVerifiedHardwareAttestation": false
+  },
+  "registrationAndSignIn": {
+    "startedUtc": "2026-11-19T14:24:51.982Z",
+    "ceremonies": [
+      {
+        "operation": "register/finish",
+        "httpStatus": 200,
+        "serverVerified": true,
+        "uvRequired": true,
+        "authenticatorDataUvFlag": true,
+        "authenticatorAttachment": "platform",
+        "credential": {
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "transports": [
+            "internal"
+          ]
+        }
+      },
+      {
+        "operation": "login/finish",
+        "httpStatus": 200,
+        "serverVerified": true,
+        "uvRequired": true,
+        "authenticatorDataUvFlag": true,
+        "authenticatorAttachment": "platform",
+        "credential": {
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "transports": [
+            "internal"
+          ]
+        }
+      }
+    ],
+    "interruptedAt": "Fresh-verification button absent from the initial harness after sign-in"
+  },
+  "freshVerificationRetry": {
+    "startedUtc": "2026-11-19T14:31:36.860Z",
+    "exitCode": 0,
+    "fixture": "Consistent copy of the synthetic SQLite stores; a disposable password was configured on the copy. The relying-party ID and registered credential were retained.",
+    "secureContext": true,
+    "verificationButtonVisible": true,
+    "ceremonies": [
+      {
+        "operation": "login/finish",
+        "httpStatus": 200,
+        "serverVerified": true,
+        "uvRequired": true,
+        "authenticatorDataUvFlag": true,
+        "authenticatorAttachment": "platform",
+        "credential": {
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "transports": [
+            "internal"
+          ]
+        },
+        "matchesOriginalRegisteredCredential": true
+      },
+      {
+        "operation": "auth/verify",
+        "httpStatus": 200,
+        "serverVerified": true,
+        "uvRequired": true,
+        "authenticatorDataUvFlag": true,
+        "authenticatorAttachment": "platform",
+        "credential": {
+          "deviceType": "singleDevice",
+          "backedUp": false,
+          "transports": [
+            "internal"
+          ]
+        },
+        "matchesOriginalRegisteredCredential": true
+      }
+    ],
+    "signedInSessionLevel": 2,
+    "sameSignedInSession": true,
+    "uvStateChangedFromZero": true,
+    "uvValidForSeconds": 300
+  }
+}

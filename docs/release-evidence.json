@@ -1,0 +1,850 @@
+{
+  "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+  "assembledOn": "2026-11-20",
+  "scope": "Pilot evidence ledger for the private synthetic-data WSL2 deployment and local validation",
+  "reviewState": "Project owner and independent release review remain pending",
+  "runManifest": {
+    "path": "release-artifacts/run-manifest.json",
+    "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+  },
+  "results": {
+    "T01": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; npm run test:e2e with the pinned Chromium executables",
+      "observed": "RFC 8452 AES-256-GCM-SIV, pinned NIST ACVP ML-KEM-1024, pure-mode ML-DSA-87 and SHA3-512 vectors, independent HKDF/HMAC comparison, and bundled worker crypto exercised.",
+      "omissions": [],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser"
+      ]
+    },
+    "T02": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; npm run test:e2e with the pinned Chromium executables",
+      "observed": "Independent Node golden Context bytes, UTF-8 and schema-rejection cases passed. Browser workflows exercised integrated codecs.",
+      "omissions": [
+        "Record a current Node/browser differential golden-byte run and the outstanding allocation-bound rejection cases."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser"
+      ]
+    },
+    "T03": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test",
+      "observed": "Context-bound key separation, wrong key and tag rejection, signer and recipient binding, MAC parity, signature preservation and matching replay responses passed.",
+      "omissions": [
+        "Record explicit cross-conversation replay and byte-identical ciphertext retry cases across the supported paths."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        }
+      ],
+      "runIds": [
+        "node-restore"
+      ]
+    },
+    "T04": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test",
+      "observed": "Argon2id vector, profile, malformed-input and queue cases passed. The account/session regression verified Origin, CSRF, RP and UV, known versus unknown account responses, one-use challenges, server-time bind and UV expiry, session invalidation and persistent throttles. The added WSL2 run registered an swtpm-generated ES256 public key and verified simulator-signed login and fresh UV through the same account integration. The harness supplied the simulated UV flags.",
+      "omissions": [],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/deployment-copy-control-wsl-swtpm.json",
+          "sha256": "abfbacd3a21f6e33fef18ce5758423646fd3239b9fa482c084fbd0eae23bb6bc"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "deployment-copy-control-wsl-swtpm"
+      ]
+    },
+    "T05": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; npm run test:e2e with the pinned Chromium executables",
+      "observed": "Genesis, enrollment deadlines and key substitution, device welcome, pinning, revocation and browser-vault conflict checks passed.",
+      "omissions": [
+        "Record approval races, revocation during migration, and the remaining clock-shift and lost-device cases."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser"
+      ]
+    },
+    "T06": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; npm run test:e2e with the pinned Chromium executables",
+      "observed": "Atomic staged publication, duplicate simultaneous append, unauthorized and unreferenced reads, ownership and digest rejection, full and partial chunk recovery, and literal browser text passed.",
+      "omissions": [
+        "Record explicit cross-conversation and substituted-chunk rejection against the API."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser"
+      ]
+    },
+    "T07": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; npm run test:e2e with the pinned Chromium executables",
+      "observed": "A signed normal answer froze the exact source and survived restart. Replacement required fresh consent. The browser completed cooperative rotation.",
+      "omissions": [
+        "Record decline, stale-source and lost or duplicate Offer/Answer variants, and remaining transcript and MAC negative paths."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser"
+      ]
+    },
+    "T08": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; npm run test:e2e with the pinned Chromium executables",
+      "observed": "The browser completed offline emergency and later adoption. Integration rejected incomplete deliveries, stale work and invalid Ready and verified a winning root.",
+      "omissions": [
+        "Record duplicate or wrong-recipient publication variants and the remaining emergency revocation and timeout cases."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser"
+      ]
+    },
+    "T09": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; CHAFF_TEST_FULL_CAPACITY=1 node --test test/integration/capacity.test.js on both platforms; separate 32 MiB tmpfs ENOSPC case",
+      "observed": "Dual-pass migration preserved signed records and dummies, rejected altered readback and migrated attachments at full capacity.",
+      "omissions": [
+        "Record the explicit omitted-row, swapped-record, truncated-final-chunk and persisted corruption variants."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/capacity-ntfs.jsonl",
+          "sha256": "a81fca69dc7bd8e27e240ea8c74a65c7bcaea78185e855a7feb0dae97c6fb0a0"
+        },
+        {
+          "path": "release-artifacts/capacity-ext4.jsonl",
+          "sha256": "6fcf29301bfe4ee9d2f1fc427d6bae738a6b6b23ea94387a0d098d58f7dac2ad"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "full-capacity"
+      ]
+    },
+    "T12": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; CHAFF_TEST_FULL_CAPACITY=1 node --test test/integration/capacity.test.js on both platforms; separate 32 MiB tmpfs ENOSPC case",
+      "observed": "Competing Ready submissions selected one durable receipt. Expired candidates could resume or be replaced with stale tickets refused. Both full-size contenders verified readback.",
+      "omissions": [
+        "Record the remaining exact-cutoff, membership-change and emergency-preemption cases."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/capacity-ntfs.jsonl",
+          "sha256": "a81fca69dc7bd8e27e240ea8c74a65c7bcaea78185e855a7feb0dae97c6fb0a0"
+        },
+        {
+          "path": "release-artifacts/capacity-ext4.jsonl",
+          "sha256": "6fcf29301bfe4ee9d2f1fc427d6bae738a6b6b23ea94387a0d098d58f7dac2ad"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "full-capacity"
+      ]
+    },
+    "T13": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test; npm run test:e2e with the pinned Chromium executables",
+      "observed": "Rejection sampling and reservation bounds passed. Virtual browser tests exercised real and dummy send shape, suspension, budget and cross-tab ownership.",
+      "omissions": [
+        "Complete the timing, hint and acknowledgement accounting on the browser matrix and collect the release bandwidth evidence."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser"
+      ]
+    },
+    "T14": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test",
+      "observed": "CSP and static serving, traversal, slow session lookup, WebSocket Origin and CSRF, oversized frame and logout invalidation passed.",
+      "omissions": [
+        "Record the remaining malformed transport, expiration or revocation during a connection, overload and redacted-log cases."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        }
+      ],
+      "runIds": [
+        "node-restore"
+      ]
+    },
+    "T16": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 and Ubuntu 26.04.1 LTS WSL2 against the same installed loopback HTTPS pilot",
+      "runtime": "Playwright 1.65.1 / Chromium 159.0.8154.6 / Firefox 159.0 / Chrome 157 with Windows Hello",
+      "command": "Playwright 1.65.1 pinned browser contexts against the installed Caddy HTTPS pilot, plus native Chrome Windows Hello and read-only server UV verification",
+      "observed": "Chromium and Firefox on Windows and WSL2 and a mixed-engine run passed isolated three-device enrollment, UV and fingerprint comparison, verified attachments, vault lock/unlock, cooperative and emergency rotation, migration interruption with staged readback, offline adoption, cover and revocation with HTTP 401 for the former session. Windows Hello cancellation, retry and fresh UV succeeded on the installed pilot. Keyboard/reflow passed on the primary engine rows and native Chrome ran at 200% browser zoom. A real expired migration lease resumed after fresh UV and published using its staged data.",
+      "omissions": [],
+      "owner": "S09 pilot execution and local Windows Hello operator",
+      "date": "2026-11-20",
+      "artifact": {
+        "path": "release-artifacts/pilot-browser-t16.json",
+        "sha256": "dfcef24323fc45498252325c4c532b4d41cbe872510f15d25388e91ec40efdac"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        },
+        {
+          "path": "release-artifacts/pilot-browser-t16.json",
+          "sha256": "dfcef24323fc45498252325c4c532b4d41cbe872510f15d25388e91ec40efdac"
+        }
+      ],
+      "runIds": [
+        "virtual-browser",
+        "deployed-pilot-browser-t16"
+      ]
+    },
+    "T10": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test",
+      "observed": "Guarded freeze and publication interruption passed. Eighteen additional stage-write and twelve cleanup crash points passed on each filesystem. Reopening verified rollback or durability and resumable collection.",
+      "omissions": [],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        }
+      ],
+      "runIds": [
+        "node-restore"
+      ]
+    },
+    "T11": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0; Caddy 2.11.9",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test",
+      "observed": "The loopback Caddy and direct freeze probes closed held upstream HTTP and WebSocket paths and refused old signed requests. Frozen and current restore checks passed.",
+      "omissions": [
+        "Record the remaining downstream backlog and last-byte timing across deployment ingress, and complete the freeze I/O matrix."
+      ],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        }
+      ],
+      "runIds": [
+        "node-restore"
+      ]
+    },
+    "T15": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "CHAFF_TEST_FULL_CAPACITY=1 node --test test/integration/capacity.test.js on both platforms; separate 32 MiB tmpfs ENOSPC case",
+      "observed": "Both migrations per platform independently read back 256 MiB, published one winner, collected 8,212 retired objects and verified restart. Event-loop p95 was 32.36 ms NTFS and 20.69 ms ext4, with three peak pending DB calls each. Mailbox, quota, SQLite exhaustion and separate OS ENOSPC probes passed.",
+      "omissions": [],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/capacity-ntfs.jsonl",
+          "sha256": "a81fca69dc7bd8e27e240ea8c74a65c7bcaea78185e855a7feb0dae97c6fb0a0"
+        },
+        {
+          "path": "release-artifacts/capacity-ext4.jsonl",
+          "sha256": "6fcf29301bfe4ee9d2f1fc427d6bae738a6b6b23ea94387a0d098d58f7dac2ad"
+        },
+        {
+          "path": "release-artifacts/enospc-ext4.jsonl",
+          "sha256": "5af7fafd6978833859e7a5af18abec22244b56f7ff9f98f4b9c44f8e56599853"
+        },
+        {
+          "path": "release-artifacts/restore-enospc-ext4.jsonl",
+          "sha256": "480dfc983db29354852fafbf86be5bc1164a19db13471ccd925ae7b8313681b2"
+        },
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        }
+      ],
+      "runIds": [
+        "full-capacity",
+        "node-restore"
+      ]
+    },
+    "NTFS": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold; npm run build; npm run test:e2e with the pinned Chromium executables; CHAFF_TEST_FULL_CAPACITY=1 node --test test/integration/capacity.test.js on both platforms; separate 32 MiB tmpfs ENOSPC case",
+      "observed": "Pinned build, 100 Node tests, two Chromium workflows, staged fault injection, separate-volume restore and full archive exercise passed on NTFS.",
+      "omissions": [],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/node-ntfs.log",
+        "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/capacity-ntfs.jsonl",
+          "sha256": "a81fca69dc7bd8e27e240ea8c74a65c7bcaea78185e855a7feb0dae97c6fb0a0"
+        },
+        {
+          "path": "release-artifacts/run-manifest.json",
+          "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser",
+        "full-capacity"
+      ]
+    },
+    "EXT4": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "npm run build; npm test; npm run test:e2e with the pinned Chromium executables; CHAFF_TEST_FULL_CAPACITY=1 node --test test/integration/capacity.test.js on both platforms; separate 32 MiB tmpfs ENOSPC case",
+      "observed": "Pinned build, 100 Node tests, two Chromium workflows, staged fault injection, separate-volume restore and full archive exercise passed on ext4.",
+      "omissions": [],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/node-ext4.log",
+        "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        },
+        {
+          "path": "release-artifacts/capacity-ext4.jsonl",
+          "sha256": "6fcf29301bfe4ee9d2f1fc427d6bae738a6b6b23ea94387a0d098d58f7dac2ad"
+        },
+        {
+          "path": "release-artifacts/restore-enospc-ext4.jsonl",
+          "sha256": "480dfc983db29354852fafbf86be5bc1164a19db13471ccd925ae7b8313681b2"
+        },
+        {
+          "path": "release-artifacts/run-manifest.json",
+          "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "virtual-browser",
+        "full-capacity"
+      ]
+    },
+    "BROWSER_MATRIX": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 and Ubuntu 26.04.1 LTS WSL2 against the same installed loopback HTTPS pilot",
+      "runtime": "Playwright 1.65.1 / Chromium 159.0.8154.6 / Firefox 159.0 / Chrome 157 with Windows Hello / Playwright WebKit 27.2",
+      "command": "Playwright 1.65.1 pinned browser contexts against the installed Caddy HTTPS pilot, plus native Chrome Windows Hello and read-only server UV verification",
+      "observed": "The six engine/host rows record HTTPS, secure randomness, module worker, IndexedDB, streams, Web Locks and native credential JSON capability. Chromium and Firefox completed the workflow on both hosts. WebKit lacks the native credential APIs in the installed WinCairo and WPE test builds. Its supplemental synthetic sessions use a fixture-only option conversion.",
+      "omissions": [
+        "Verify the actual native WebKit/Safari workflow on a WebKit host with platform WebAuthn. The Windows WebKit test build also skipped navigation links in keyboard traversal."
+      ],
+      "owner": "S09 pilot execution and local Windows Hello operator",
+      "date": "2026-11-20",
+      "artifact": {
+        "path": "release-artifacts/pilot-browser-t16.json",
+        "sha256": "dfcef24323fc45498252325c4c532b4d41cbe872510f15d25388e91ec40efdac"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/e2e-ntfs.log",
+          "sha256": "77fef1a472830466d6b337dee849c85979db766bee61ecf240cb1940904ff2ea"
+        },
+        {
+          "path": "release-artifacts/e2e-ext4.log",
+          "sha256": "51ee5aeca8644595bbb7fb058eb05a7d0fb5877d23835a822bd9c1f691ce2d5f"
+        },
+        {
+          "path": "release-artifacts/windows-tpm.json",
+          "sha256": "d8d0c44851cbe7482da43fd3610dec3c89d0e74e08bc6b9cd0d80be9254fa7bb"
+        },
+        {
+          "path": "release-artifacts/pilot-browser-t16.json",
+          "sha256": "dfcef24323fc45498252325c4c532b4d41cbe872510f15d25388e91ec40efdac"
+        }
+      ],
+      "runIds": [
+        "virtual-browser",
+        "windows-platform-probe",
+        "deployed-pilot-browser-t16"
+      ]
+    },
+    "HARDWARE_PASSKEYS": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS",
+      "runtime": "Windows WebAuthn API 9 / Chrome 157 / Node 26.13.1",
+      "command": "Interactive Chrome loopback Chaff drill with Windows Hello, followed by the corrected fresh-verification fixture and server-side verification",
+      "observed": "The local tester confirmed Windows Hello. Chaff accepted registration and sign-in and recorded an internal single-device credential with backup state false. The corrected fixture reused that credential for sign-in and auth/verify. Both responses returned HTTP 200 with UV. Fresh verification set a 300-second UV window on the same signed-in session.",
+      "omissions": [],
+      "owner": "Local device operator and S09 server-side verification",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/windows-hello-drill.json",
+        "sha256": "eadc22ea82995712a0d578cab0b6cefd762c1568e3815ab60f9ad572ebbdef71"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/windows-tpm.json",
+          "sha256": "d8d0c44851cbe7482da43fd3610dec3c89d0e74e08bc6b9cd0d80be9254fa7bb"
+        },
+        {
+          "path": "release-artifacts/pilot-browser-t16.json",
+          "sha256": "dfcef24323fc45498252325c4c532b4d41cbe872510f15d25388e91ec40efdac"
+        }
+      ],
+      "runIds": [
+        "windows-platform-probe",
+        "windows-hello-drill",
+        "deployed-pilot-browser-t16"
+      ]
+    },
+    "CADDY_FREEZE": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0; Caddy 2.11.9",
+      "command": "Windows: node --test --test-concurrency=1 test/unit test/integration test/scaffold; WSL2: npm test",
+      "observed": "Caddy 2.11.9 served a synthetic loopback HTTPS fixture. Both held upstream responses closed while the archive still had its open DB state. Last closure preceded the freeze acknowledgement by 82 ms on Windows and 42 ms on WSL2. Replay failed.",
+      "omissions": [],
+      "owner": "S09 implementer (local execution evidence)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        }
+      ],
+      "runIds": [
+        "node-restore"
+      ]
+    },
+    "CONTROLLED_COPIES": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 / Ubuntu 26.04.1 LTS WSL2, ext4 app on C: with the separate ext4 guard volume backed by F:",
+      "runtime": "Node 26.13.1 / SQLite 3.54.1 / Caddy 2.11.9 / systemd",
+      "command": "Private WSL2 systemd pilot using installed src/server/main.js and Caddy ingress, operator-controlled SQLite snapshots and restore clones, and guard-volume remount",
+      "observed": "The installed private synthetic-data pilot passed 26 access denials and closed ingress for five stale, missing, or incomplete restore attempts. Four app-only snapshots matched the guard at capture. The verified frozen and published clones served the expected lock or winner through the actual Caddy ingress. The original winner returned after remount and restart. Six test clones and three temporary snapshots were removed. One verified current app-only snapshot remains in operator quarantine.",
+      "omissions": [],
+      "owner": "Deployment operator (deployment operator sign-off)",
+      "date": "2026-11-20",
+      "artifact": {
+        "path": "release-artifacts/pilot-copy-control.json",
+        "sha256": "c4e0d5af887de2f786f87b4ba807ca3ffc8c81fa9eeeeda1c540c25fc43988d8"
+      },
+      "supportingArtifacts": [
+        {
+          "path": "release-artifacts/run-manifest.json",
+          "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+        },
+        {
+          "path": "release-artifacts/node-ntfs.log",
+          "sha256": "06ea520a2926277796a74b3ad8e49c89b4c22350ebeb6af63cdf31f7e67d7142"
+        },
+        {
+          "path": "release-artifacts/node-ext4.log",
+          "sha256": "d00a399adfc3f63e71d0138a841db6d80ff203dd5dcdd82c4c644ac4694c4846"
+        },
+        {
+          "path": "release-artifacts/deployment-copy-control-wsl-swtpm.json",
+          "sha256": "abfbacd3a21f6e33fef18ce5758423646fd3239b9fa482c084fbd0eae23bb6bc"
+        },
+        {
+          "path": "release-artifacts/pilot-copy-control-operator-signoff.json",
+          "sha256": "a46ba4ac628f4a885b6ad67e58207b1e3ecc2f5eb04f6a17066d78ddf019b28d"
+        },
+        {
+          "path": "release-artifacts/pilot-browser-t16.json",
+          "sha256": "dfcef24323fc45498252325c4c532b4d41cbe872510f15d25388e91ec40efdac"
+        },
+        {
+          "path": "release-artifacts/windows-tpm-signer-drill.json",
+          "sha256": "5459f0db26730383f8ead9ddc7cf02ec63918c5aebb0ea70def9a0a43ab5b817"
+        }
+      ],
+      "runIds": [
+        "node-restore",
+        "deployment-copy-control-wsl-swtpm",
+        "deployed-pilot-copy-control",
+        "deployed-pilot-browser-t16",
+        "physical-windows-tpm-signer-seed"
+      ]
+    },
+    "SUPPLY_CHAIN": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Recorded npm ci --ignore-scripts, npm ls, npm audit and npm audit signatures",
+      "observed": "Prior cold lockfile installs on both filesystems and Windows npm signatures and advisory checks are documented. The pinned lock digest matches the reviewed lock.",
+      "omissions": [
+        "Complete transitive license notices, provenance and lifecycle-script disposition, and final release review."
+      ],
+      "owner": "Release dependency reviewer (assignment pending)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [],
+      "runIds": []
+    },
+    "A01": {
+      "status": "open",
+      "exitCode": null,
+      "platform": "Windows 11 Pro x64 build 26200 / NTFS; Ubuntu 26.04 x64 / WSL2 ext4",
+      "runtime": "Node 26.13.1 / npm 11.20.0",
+      "command": "Independent review pending",
+      "observed": "An interim review exists for earlier work.",
+      "omissions": [
+        "Complete an independent A01 review of this source manifest and its release evidence."
+      ],
+      "owner": "Independent reviewer (assignment pending)",
+      "date": "2026-11-19",
+      "artifact": {
+        "path": "release-artifacts/run-manifest.json",
+        "sha256": "376d5427005ecc998c6a4a95627685893870187e726079a1719fcf9ef47fa8f8"
+      },
+      "supportingArtifacts": [],
+      "runIds": []
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Asia/Seoul",
+  "operatorNameOrRole": "Deployment operator",
+  "disposition": "approved",
+  "operatorResponse": "Approved. :3",
+  "approvalChannel": "Direct reply to the deployment operator sign-off request in this chat",
+  "scope": "Copy-control drill and copy disposition for the private WSL2 Chaff pilot on the operator workstation using synthetic data and loopback HTTPS",
+  "revision": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+  "report": {
+    "path": "release-artifacts/pilot-copy-control.json",
+    "sha256": "c4e0d5af887de2f786f87b4ba807ca3ffc8c81fa9eeeeda1c540c25fc43988d8"
+  }
+}

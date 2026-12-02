@@ -1,0 +1,46 @@
+{
+  "recorded": "2026-11-19",
+  "system": "Windows 11 Pro x64 build 26200",
+  "scope": "Read-only platform capability check",
+  "tpm": {
+    "source": "tpmtool.exe getdeviceinformation",
+    "present": true,
+    "version": "2.0",
+    "manufacturer": "AMD",
+    "firmware": "6.32.0.6",
+    "readyForStorage": true,
+    "readyForAttestation": true
+  },
+  "operatorKeyStorageProvider": {
+    "method": "NCryptOpenStorageProvider",
+    "provider": "Microsoft Platform Crypto Provider",
+    "status": "0x00000000"
+  },
+  "windowsWebAuthn": {
+    "method": "WebAuthNIsUserVerifyingPlatformAuthenticatorAvailable",
+    "apiVersion": 9,
+    "status": "0x00000000",
+    "available": true
+  },
+  "browser": {
+    "chrome": "157.0.8103.52",
+    "environment": "headless local availability probe",
+    "secureContext": true,
+    "isUVPAA": true,
+    "creationJson": true,
+    "requestJson": true,
+    "credentialJson": true
+  },
+  "windowsUserState": {
+    "source": "dsregcmd.exe /status",
+    "ngcSet": "NO"
+  },
+  "wsl2": {
+    "tpmDeviceNodes": []
+  },
+  "testCeremony": {
+    "credentialCreated": false,
+    "assertionRequested": false,
+    "tpmAttestationVerified": false
+  }
+}

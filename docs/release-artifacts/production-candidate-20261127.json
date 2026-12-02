@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-27",
+  "revision": "af0bddcbb8db8f9cb32b0716de190258bbe89fa4ff4c72330170df8f2817e05c",
+  "historicalPilotRevision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+  "scope": "Local synthetic accounts and balances with loopback HTTPS and virtual browser WebAuthn. No public production instance or redeemable transactions.",
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "caddy": "2.11.9"
+  },
+  "windows": {
+    "storage": "NTFS",
+    "node": {
+      "tests": 113,
+      "pass": 106,
+      "fail": 0,
+      "skipped": 4,
+      "todo": 3
+    },
+    "browser": {
+      "chromium": "159.0.8154.6",
+      "pass": 2,
+      "fail": 0,
+      "initialT16": "The first exact-candidate run overlapped other Windows work and hit the five-second visibility assertion while archive verification was pending.",
+      "retry": "T13 and T16 passed on rerun"
+    }
+  },
+  "wsl": {
+    "storage": "ext4",
+    "node": {
+      "tests": 113,
+      "pass": 106,
+      "fail": 0,
+      "skipped": 4,
+      "todo": 3
+    },
+    "chromium": "157.0.8103.78",
+    "browser": {
+      "pass": 2,
+      "fail": 0,
+      "workflows": [
+        "T13",
+        "T16"
+      ]
+    },
+    "separateChecks": {
+      "restore": "Stale and incomplete copies refused. Verified frozen source and winner restored. App and quarantine on ext4, guard in a private tmpfs directory.",
+      "perDeviceQuota": "143 chunks accepted, next chunk rejected, peer could stage.",
+      "omissions": [
+        "Full-capacity archive and competing migrations",
+        "Dedicated bounded filesystem exhaustion",
+        "Persistent production guard and recovery drill"
+      ]
+    }
+  },
+  "swift": {
+    "swiftGitBase": "7569e91dd807ea9afc714939d91c96a8ac687bbf",
+    "swiftSourceManifestSha256": "61c0958ceffee9ef666675ad4ce4f588b838e39792d582d88d39f2f1e9d621f1",
+    "swiftSourceCount": 37,
+    "testedOperatingSystem": "Microsoft Windows 11 Pro",
+    "windowsBuild": "26200",
+    "node": "v26.13.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "msvc": "19.44.35228.0",
+    "civetWeb": "d7ba35bbb649209c66e582d5a0244ba988a15159",
+    "nativeFixtureBuilds": [
+      {
+        "path": "pq-server/build/hardened/swift-pq-server.exe",
+        "sha256": "ada4207ae669c797002f8bce636a8da56ceeb8744e8e28c92ec969fe177942df"
+      },
+      {
+        "path": "pq-server/build/hardened/rust/release/swift-pq-tool.exe",
+        "sha256": "2341e81b6d101c641af74c8bbc01e52148f0cab78c560e951d8857fb93632240"
+      },
+      {
+        "path": "pq-server/build/hardened/swift-pq-boundary-fixture.exe",
+        "sha256": "6bc07b7a8027dfe061c85eb563486459d0ab64d4b5a5b894610c2412cf2bea25"
+      },
+      {
+        "path": "pq/target/wasm32-unknown-unknown/release/swift_pq.wasm",
+        "sha256": "2f41b816d9b79dd12f7f5df3afa75e7f0322729af85f5b4cc1e5bcd4ddd9845d"
+      },
+      {
+        "path": "pq/target/boundary-wasm/wasm32-unknown-unknown/release/swift_pq.wasm",
+        "sha256": "8c4308ae21a0b3094155346d8cb9b31aec245b2a9a37446a110c04f15f4642c4"
+      }
+    ],
+    "scope": "Disposable loopback network and synthetic test balances. Fresh native build and wallet WASM from staged source. Separate authority process on the same host.",
+    "earliestRunRevision": "11a43d97c89447d037259f10810095cf21c4129340faeb1277f5f5addb41c321",
+    "exactCandidateBrowserTests": {
+      "standard": {
+        "pass": 2,
+        "observed": "Cross-tab reservation and checkpoint storage, two shielded payments, receipts from the recipient wallet, and wallet reopen"
+      },
+      "rollover": {
+        "pass": 1,
+        "observed": "V3 tree-depth promotion and a V4 payment after reopen, with both receipts independently verified by the recipient wallet"
+      },
+      "checkpointAndStorage": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "nativeFrontier": {
+        "pass": 1,
+        "fail": 0
+      }
+    }
+  },
+  "dependencies": {
+    "packageLockSha256": "c456bf18d05d9c499c1b0e4f8dd196bec42e1e26b88c7b75df92a001c5e71d7c",
+    "emptyCacheInstallPackages": 35,
+    "productionAdvisoryFindings": 0,
+    "productionRegistrySignatures": 30,
+    "verifiedProductionAttestations": 22,
+    "fullSignatureCheck": "The Playwright attestation endpoint returned an invalid JSON response on both attempts."
+  },
+  "productionPreflight": {
+    "systemd": "Unit verified with pinned Node executable substituted in the template.",
+    "caddy": "Validated with a synthetic example hostname and Caddy 2.11.9.",
+    "disabledBuildSha256": "c8f9df5d2099fadc8199fb7753a0e03500a6817e63a51225dc4e207d50cbda3a",
+    "disabledBuildMatchesWindowsAndWsl": true,
+    "pinnedSyntheticWalletBuildSha256": "15d5676a52cc91c964c20e9e8954cb793bd60df80e6a4e3013960dcbeeeb7884",
+    "live": "HOLD"
+  },
+  "localLogSha256": {
+    "test-results/preprod-20261127/wsl-final-tests.txt": "2ba8a06482c1d1509df464248b8a4e88a1cb73ef41e5b1018ed4176852303d3b",
+    "test-results/preprod-20261127/wsl-final-browser.txt": "3b937e3999a110e3229834771e02546d6136db3017d8095c830c7c90b552c177",
+    "test-results/preprod-20261127/wsl-final-restore-and-quota.txt": "59bfd4946b21a9112dcfdeced46d6bf2d146343d6716ee17de410f0935ebd4c9",
+    "test-results/preprod-20261127/windows-final-targeted.txt": "4dcbce0c31ad3720604d18b39d3377a48da145de0fea3cebdc95a3a5ae212c6e",
+    "test-results/preprod-20261127/windows-final-tests.txt": "43c5168b8238d93f2152a762fc50039cc9905a7d29feea7cdf2a496fbe1f9c02",
+    "test-results/preprod-20261127/wsl-cold-install.txt": "24b80ce30b99c390e696ad3af81669b67f2258563c4674bd3ccfa66ce103b498",
+    "test-results/preprod-20261127/wsl-audit.txt": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3",
+    "test-results/preprod-20261127/wsl-production-signatures.txt": "f9bca04acd7710730099a3532240ede3edb2771e1fb7aa7c01e293040bb986fb",
+    "test-results/preprod-20261127/wsl-signatures-final.txt": "dd08909e40bcc14d973a0cd2b69c42b159280fc3a0bf9e1f61fe2a1b51b63e23",
+    "test-results/preprod-20261127/caddy-validate.txt": "1e3018f75b5e55ab69f4adf2ea7dbdd7b6dbed4bf859e6bcfd0a2f4f266e7ed5",
+    "test-results/preprod-20261127/wsl-final-stronger-shkl.txt": "56e30fd889ca85d85cd058c77831f248727b37db3db291501c33eba34b643108",
+    "test-results/preprod-20261127/wsl-final-stronger.txt": "1903d2267453d2b1a01c7a1cf94c015e2ede4558238c87e047b4354071306ba1",
+    "test-results/swift-verify-1795783832/e2e-release-standard.log": "3398e839a0fa9c9bf5d300762c55f97c77796849ea10ae74537d6c9be311ec66",
+    "test-results/swift-verify-1795783832/e2e-release-rollover.log": "bb45257f975637f42fc422e12984d51cddc9f89f1617cefbe9d10bcd5eca8718",
+    "test-results/swift-verify-1795783832/e2e-release-t13-t16.log": "ced8faa877a3dd2f0e6730195c56be8fd266db31b40cce262b1f5364fe0cf6c2",
+    "test-results/swift-verify-1795783832/e2e-release-isolated-t13-t16.log": "d1e1b9bdb6050eb91ea7d3b5e8e4150d24f216e24d148d877aed0e5148f83f24",
+    "test-results/swift-verify-1795783832/swift-fixture-test.log": "593496a57d441f5d9f979719db8ea3b53ffad9c10d45200ff1e73209313e8bd4",
+    "test-results/swift-verify-1795783832/native-ctest.log": "693b8d9579203a5c698093719c2a386e4ff39ab1cfc15796cf293d5813f8611e",
+    "test-results/swift-verify-1795783832/swift-fixture-test-sources.json": "e0df9994bae3f2c5dcd287f472658f8337b264afa865289ecaa73a726dabe225",
+    "test-results/swift-verify-1795783832/swift-source-manifest.json": "61c0958ceffee9ef666675ad4ce4f588b838e39792d582d88d39f2f1e9d621f1"
+  }
+}

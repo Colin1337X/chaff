@@ -1,0 +1,541 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Asia/Seoul",
+  "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+  "scope": "Private synthetic-data pilot at https://localhost:28443. Six pinned engine/host combinations and a Chromium-to-Firefox two-browser comparison with a third isolated context.",
+  "environment": {
+    "windows": {
+      "os": "Microsoft Windows 11 Pro",
+      "version": "10.0.26200",
+      "build": "26200"
+    },
+    "wsl": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "kernel": "6.6.87.2-microsoft-standard-WSL2"
+    },
+    "deployedRevision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+    "playwright": "1.65.1",
+    "node": "26.13.1",
+    "caddy": "2.11.9"
+  },
+  "baselineOriginFailure": {
+    "browser": "Firefox 159.0 on Windows",
+    "initialOrigin": "null",
+    "initialRegisterStatus": 403,
+    "fixedOrigin": "https://localhost:28443",
+    "fixedRegisterStatus": 200
+  },
+  "sourceProvenance": {
+    "baseline": "e549f7724223289e717a0a546a4fdeea0bfbb4d5ae4fbe160a681a6b2eae6040",
+    "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+    "fileCount": 74,
+    "changed": [
+      {
+        "file": "src/client/api.js",
+        "previous": "020d18191e3066fca933f685e390021f51099c05d8054d9049da972aefd5239d",
+        "current": "3de9816b9eb03ca272fc4aeaa9cb2211870d4ff27748273f0c72186a2ba89197"
+      },
+      {
+        "file": "src/client/crypto-worker.js",
+        "previous": "49f906f34e028517620d838d25d61b8c6f0e5f510885f42250bbe7d8fcb6ded5",
+        "current": "509f674d4456874c4c5f4dcf175c9fb11fbdd3cacc78d4d8b72271c22f40d2d2"
+      }
+    ],
+    "method": "Reversed the two documented client fetch edits in memory and rebuilt the release-check file manifest. This reproduced the previously verified source revision.",
+    "constraints": "Fetch URLs remain relative; credentials stay same-origin; redirects fail; server Origin and CSRF validation and response referrer policy remain unchanged."
+  },
+  "nodeRegression": [
+    {
+      "platform": "Windows NTFS",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold, pinned Caddy, private app and quarantine on E:, separate F: guard test root",
+      "total": 106,
+      "passed": 98,
+      "failed": 1,
+      "skipped": 4,
+      "todo": 3,
+      "caddyFreeze": false,
+      "retry": {
+        "platform": "Windows NTFS",
+        "command": "node --test --test-name-pattern=Caddy test/integration/freeze-io.test.js after the initial temporary listener gave ECONNREFUSED",
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "todo": 0,
+        "caddyFreeze": true
+      }
+    },
+    {
+      "platform": "WSL2 ext4",
+      "command": "npm test, pinned Caddy; separate-volume restore fixture was skipped in this suite",
+      "total": 106,
+      "passed": 98,
+      "failed": 0,
+      "skipped": 5,
+      "todo": 3,
+      "caddyFreeze": true
+    }
+  ],
+  "browserRows": [
+    {
+      "label": "chromium",
+      "origin": "https://localhost:28443",
+      "platform": "win32",
+      "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "full": true,
+      "checks": [
+        "chromium | keyboard, reduced motion and 200% CSS reflow",
+        "contexts",
+        "account 1 registered",
+        "two accounts registered",
+        "mutual fingerprint comparison and invitation",
+        "literal text and verified attachment",
+        "real and dummy transport shape, dummy absent from transcript",
+        "password plus UV, third device account-only denied archive",
+        "fresh UV comparison, welcome and device delivery",
+        "vault lock and unlock",
+        "cooperative rotation",
+        "durable row, cold browser reload, staged readback and resumed publication",
+        "emergency freeze and publication while peer offline",
+        "tampered evidence rejected and offline peer decrypted intact attachment after adoption",
+        "device revoked, session HTTP 401, affected archive frozen"
+      ],
+      "capabilities": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.6",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": true,
+          "credentialsGet": true,
+          "creationJson": true,
+          "requestJson": true,
+          "credentialJson": true,
+          "platformAuthenticator": true
+        }
+      ],
+      "workflow": "pass",
+      "authenticator": "Playwright virtual resident ES256 credential, real pilot WebAuthn verification"
+    },
+    {
+      "label": "firefox",
+      "origin": "https://localhost:28443",
+      "platform": "win32",
+      "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "full": true,
+      "checks": [
+        "firefox | keyboard, reduced motion and 200% CSS reflow",
+        "contexts",
+        "account 1 registered",
+        "two accounts registered",
+        "mutual fingerprint comparison and invitation",
+        "literal text and verified attachment",
+        "real and dummy transport shape, dummy absent from transcript",
+        "password plus UV, third device account-only denied archive",
+        "fresh UV comparison, welcome and device delivery",
+        "vault lock and unlock",
+        "cooperative rotation",
+        "durable row, cold browser reload, staged readback and resumed publication",
+        "emergency freeze and publication while peer offline",
+        "tampered evidence rejected and offline peer decrypted intact attachment after adoption",
+        "device revoked, session HTTP 401, affected archive frozen"
+      ],
+      "capabilities": [
+        {
+          "engine": "firefox",
+          "version": "159.0",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": true,
+          "credentialsGet": true,
+          "creationJson": true,
+          "requestJson": true,
+          "credentialJson": true,
+          "platformAuthenticator": true
+        }
+      ],
+      "workflow": "pass",
+      "authenticator": "Playwright virtual resident ES256 credential, real pilot WebAuthn verification"
+    },
+    {
+      "label": "chromium",
+      "origin": "https://localhost:28443",
+      "platform": "linux",
+      "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "full": true,
+      "checks": [
+        "chromium | keyboard, reduced motion and 200% CSS reflow",
+        "contexts",
+        "account 1 registered",
+        "two accounts registered",
+        "mutual fingerprint comparison and invitation",
+        "literal text and verified attachment",
+        "real and dummy transport shape, dummy absent from transcript",
+        "password plus UV, third device account-only denied archive",
+        "fresh UV comparison, welcome and device delivery",
+        "vault lock and unlock",
+        "cooperative rotation",
+        "durable row, cold browser reload, staged readback and resumed publication",
+        "emergency freeze and publication while peer offline",
+        "tampered evidence rejected and offline peer decrypted intact attachment after adoption",
+        "device revoked, session HTTP 401, affected archive frozen"
+      ],
+      "capabilities": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.6",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": true,
+          "credentialsGet": true,
+          "creationJson": true,
+          "requestJson": true,
+          "credentialJson": true,
+          "platformAuthenticator": false
+        }
+      ],
+      "workflow": "pass",
+      "authenticator": "Playwright virtual resident ES256 credential, real pilot WebAuthn verification"
+    },
+    {
+      "label": "firefox",
+      "origin": "https://localhost:28443",
+      "platform": "linux",
+      "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "full": true,
+      "checks": [
+        "firefox | keyboard, reduced motion and 200% CSS reflow",
+        "contexts",
+        "account 1 registered",
+        "two accounts registered",
+        "mutual fingerprint comparison and invitation",
+        "literal text and verified attachment",
+        "real and dummy transport shape, dummy absent from transcript",
+        "password plus UV, third device account-only denied archive",
+        "fresh UV comparison, welcome and device delivery",
+        "vault lock and unlock",
+        "cooperative rotation",
+        "durable row, cold browser reload, staged readback and resumed publication",
+        "emergency freeze and publication while peer offline",
+        "tampered evidence rejected and offline peer decrypted intact attachment after adoption",
+        "device revoked, session HTTP 401, affected archive frozen"
+      ],
+      "capabilities": [
+        {
+          "engine": "firefox",
+          "version": "159.0",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": true,
+          "credentialsGet": true,
+          "creationJson": true,
+          "requestJson": true,
+          "credentialJson": true,
+          "platformAuthenticator": false
+        }
+      ],
+      "workflow": "pass",
+      "authenticator": "Playwright virtual resident ES256 credential, real pilot WebAuthn verification"
+    },
+    {
+      "label": "chromium-firefox-firefox",
+      "origin": "https://localhost:28443",
+      "platform": "win32",
+      "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "full": true,
+      "checks": [
+        "chromium | keyboard, reduced motion and 200% CSS reflow",
+        "contexts",
+        "account 1 registered",
+        "two accounts registered",
+        "mutual fingerprint comparison and invitation",
+        "literal text and verified attachment",
+        "real and dummy transport shape, dummy absent from transcript",
+        "canceled credential prompt returns to form",
+        "password plus UV, third device account-only denied archive",
+        "fresh UV comparison, welcome and device delivery",
+        "vault lock and unlock",
+        "cooperative rotation",
+        "durable row, cold browser reload, staged readback and resumed publication",
+        "emergency freeze and publication while peer offline",
+        "tampered evidence rejected and offline peer decrypted intact attachment after adoption",
+        "device revoked, session HTTP 401, affected archive frozen"
+      ],
+      "capabilities": [
+        {
+          "engine": "chromium",
+          "version": "159.0.8154.6",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": true,
+          "credentialsGet": true,
+          "creationJson": true,
+          "requestJson": true,
+          "credentialJson": true,
+          "platformAuthenticator": true
+        },
+        {
+          "engine": "firefox",
+          "version": "159.0",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": true,
+          "credentialsGet": true,
+          "creationJson": true,
+          "requestJson": true,
+          "credentialJson": true,
+          "platformAuthenticator": true
+        }
+      ],
+      "layoutGap": {
+        "firefox": {
+          "kind": "Error",
+          "summary": "A required control could not be reached by keyboard: getByRole('button', { name: 'Appearance' })"
+        }
+      },
+      "workflow": "pass",
+      "authenticator": "Playwright virtual resident ES256 credential, real pilot WebAuthn verification"
+    }
+  ],
+  "webkit": [
+    {
+      "label": "webkit",
+      "origin": "https://localhost:28443",
+      "platform": "win32",
+      "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "full": true,
+      "checks": [
+        "contexts",
+        "account 1 registered",
+        "two accounts registered",
+        "mutual fingerprint comparison and invitation",
+        "literal text and verified attachment",
+        "real and dummy transport shape, dummy absent from transcript",
+        "password plus UV, third device account-only denied archive",
+        "fresh UV comparison, welcome and device delivery",
+        "vault lock and unlock",
+        "cooperative rotation",
+        "durable row, cold browser reload, staged readback and resumed publication",
+        "emergency freeze and publication while peer offline",
+        "tampered evidence rejected and offline peer decrypted intact attachment after adoption",
+        "device revoked, session HTTP 401, affected archive frozen"
+      ],
+      "capabilities": [
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": false,
+          "credentialsGet": false,
+          "creationJson": false,
+          "requestJson": false,
+          "credentialJson": false,
+          "platformAuthenticator": false
+        }
+      ],
+      "layoutGap": {
+        "webkit": {
+          "kind": "Error",
+          "summary": "A required control could not be reached by keyboard: getByRole('link', { name: 'Account', exact: true }) [{\"active\":\"INPUT\",\"label\":\"\"},{\"active\":\"INPUT\",\"label\":\"\"},{\"active\":\"BUTTON\",\"label\":\"Sign in\"},{\"active\":\"BUTTON\",\"label\":\"Create account\"},{\"active\":\"BODY\",\"label\":\"\"},{\"active\":\"BUTTON\",\"label\":\"Appearance\"},{\"active\":\"INPUT\",\"label\":\"\"},{\"active\":\"INPUT\",\"label\":\"\"},{\"active\":\"BUTTON\",\"label\":\"Sign in\"},{\"active\":\"BUTTON\",\"label\":\"Create account\"},{\"active\":\"BODY\",\"label\":\"\"},{\"active\":\"BUTTON\",\"label\":\"Appearance\"},{\"active\":\"INPUT\",\"label\":\"\"},{\"active\":\"INPUT\",\"label\":\"\"}]"
+        }
+      },
+      "workflow": "pass",
+      "authenticator": "Playwright virtual credential with fixture-only option conversion",
+      "pilotSupport": "blocked by unavailable native credential APIs in this WebKit build"
+    },
+    {
+      "label": "webkit",
+      "origin": "https://localhost:28443",
+      "platform": "linux",
+      "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+      "full": true,
+      "checks": [
+        "webkit | keyboard, reduced motion and 200% CSS reflow",
+        "contexts",
+        "account 1 registered",
+        "two accounts registered",
+        "mutual fingerprint comparison and invitation",
+        "literal text and verified attachment",
+        "real and dummy transport shape, dummy absent from transcript",
+        "password plus UV, third device account-only denied archive",
+        "fresh UV comparison, welcome and device delivery",
+        "vault lock and unlock",
+        "cooperative rotation",
+        "durable row, cold browser reload, staged readback and resumed publication",
+        "emergency freeze and publication while peer offline",
+        "tampered evidence rejected and offline peer decrypted intact attachment after adoption",
+        "device revoked, session HTTP 401, affected archive frozen"
+      ],
+      "capabilities": [
+        {
+          "engine": "webkit",
+          "version": "27.2",
+          "https": true,
+          "secureRandom": true,
+          "indexedDB": true,
+          "streams": true,
+          "moduleWorker": true,
+          "webLocks": true,
+          "webSocket": true,
+          "credentialsCreate": false,
+          "credentialsGet": false,
+          "creationJson": false,
+          "requestJson": false,
+          "credentialJson": false,
+          "platformAuthenticator": false
+        }
+      ],
+      "workflow": "pass",
+      "authenticator": "Playwright virtual credential with fixture-only option conversion",
+      "pilotSupport": "blocked by unavailable native credential APIs in this WebKit build"
+    }
+  ],
+  "native": {
+    "origin": "https://localhost:28443",
+    "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+    "browser": "Chrome 157.0.8103.52",
+    "authenticator": "Windows Hello platform authenticator, personally operated by the user",
+    "registrationStatus": 200,
+    "registrationAttachment": "platform",
+    "registrationTransports": [
+      "internal"
+    ],
+    "cancellationReturnedToForm": true,
+    "finishRequestsWhileCanceled": 0,
+    "retryStatus": 200,
+    "retryUserVerified": true,
+    "retryBackupEligible": false,
+    "retryBackedUp": false,
+    "freshVerification": {
+      "browserStatus": "Windows Hello verified",
+      "signedInSessionLevel": 2,
+      "sessionRevoked": false,
+      "serverFreshUvWindowWritten": true,
+      "serverFreshUvWindowActiveWhenRead": true,
+      "confirmation": "The browser success text requires an accepted auth/verify response. A separate read-only SQLite check found uvUntil written and active on the synthetic signed-in session."
+    },
+    "browserZoomPercent": 200,
+    "signOutControlVisibleAtZoom": true,
+    "userConfirmedCompletion": true,
+    "testScope": "Native ceremony and browser zoom against the installed pilot"
+  },
+  "keyboardDeviceJourney": {
+    "result": "pass",
+    "origin": "https://localhost:28443",
+    "auth": "Playwright virtual",
+    "widths": [
+      320,
+      1280
+    ],
+    "engines": [
+      {
+        "engine": "chromium",
+        "version": "159.0.8154.6"
+      },
+      {
+        "engine": "firefox",
+        "version": "159.0"
+      }
+    ],
+    "checks": [
+      "Tab/Shift+Tab and Enter access to account registration and navigation",
+      "Keyboard entry of both full fingerprints",
+      "Keyboard invitation and acceptance",
+      "Keyboard archive verification and composed message crosses engines",
+      "Polite persistence status"
+    ]
+  },
+  "directHardware": {
+    "api": "Windows TPM Base Services",
+    "hardware": "AMD TPM",
+    "command": "TPM2_GetCapability (TPM_PT_FAMILY_INDICATOR, read-only)",
+    "result": "pass",
+    "family": "2.0",
+    "tbsStatus": 0,
+    "tpmResponseCode": 0,
+    "wslDeviceNodes": [],
+    "macSecureEnclave": "No macOS hardware is attached to the accessible pilot host"
+  },
+  "expiredMigrationLease": {
+    "label": "chromium-expired-lease",
+    "origin": "https://localhost:28443",
+    "platform": "win32",
+    "revision": "a6ff4883318e3f462fd04af5f79d7c6323dcd1d38501daad1300bf799c30cbca",
+    "full": true,
+    "checks": [
+      "chromium | keyboard, reduced motion and 200% CSS reflow",
+      "contexts",
+      "account 1 registered",
+      "two accounts registered",
+      "mutual fingerprint comparison and invitation",
+      "literal text and verified attachment",
+      "real and dummy transport shape, dummy absent from transcript",
+      "password plus UV, third device account-only denied archive",
+      "fresh UV comparison, welcome and device delivery",
+      "vault lock and unlock",
+      "cooperative rotation",
+      "durable row committed; waiting for the pilot’s real lease to expire",
+      "stalled lease resumed after fresh UV",
+      "durable row, cold browser reload, staged readback and resumed publication",
+      "emergency freeze and publication while peer offline"
+    ],
+    "capabilities": [
+      {
+        "engine": "chromium",
+        "version": "159.0.8154.6",
+        "https": true,
+        "secureRandom": true,
+        "indexedDB": true,
+        "streams": true,
+        "moduleWorker": true,
+        "webLocks": true,
+        "webSocket": true,
+        "credentialsCreate": true,
+        "credentialsGet": true,
+        "creationJson": true,
+        "requestJson": true,
+        "credentialJson": true,
+        "platformAuthenticator": true
+      }
+    ],
+    "workflow": "pass"
+  },
+  "guardAndStorageCarryForward": "The two browser fetch-option changes leave all 72 remaining manifest entries equivalent to the approved pilot baseline, including server, storage, migrations, tests and reverse-proxy configuration. Previous test runs and the copy-control sign-off retain the revision they were actually performed against.",
+  "browserMatrixRemaining": "Native WebKit/Safari workflow verification. Windows WebKit keyboard traversal of navigation links also remains unverified."
+}

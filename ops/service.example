@@ -1,0 +1,26 @@
+[Unit]
+Description=Chaff application
+After=network.target
+RequiresMountsFor=/mnt/chaff-guard
+AssertPathIsMountPoint=/mnt/chaff-guard
+
+[Service]
+Type=simple
+User=chaff
+Group=chaff
+WorkingDirectory=/srv/chaff
+EnvironmentFile=/etc/chaff/service.env
+Environment=CHAFF_PORT=8787
+ExecStartPre=/opt/chaff-node-26.13.1/bin/node /srv/chaff/scripts/release-check.mjs stronger --evidence /etc/chaff/release-evidence.json
+ExecStart=/opt/chaff-node-26.13.1/bin/node /srv/chaff/src/server/main.js
+Restart=no
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/chaff /mnt/chaff-guard
+
+[Install]
+WantedBy=multi-user.target

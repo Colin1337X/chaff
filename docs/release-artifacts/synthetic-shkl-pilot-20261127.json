@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-27",
+  "revision": "af0bddcbb8db8f9cb32b0716de190258bbe89fa4ff4c72330170df8f2817e05c",
+  "scope": "Installed loopback-only production-like pilot with synthetic accounts, synthetic issuance and virtual passkeys.",
+  "origins": {
+    "chaff": "https://chaff-pilot.localhost:29443",
+    "wallet": "https://wallet-pilot.localhost:29444",
+    "api": "https://ledger-pilot.localhost:29445"
+  },
+  "platform": {
+    "host": "Windows 11 / Ubuntu 26.04 WSL2",
+    "architecture": "x86_64",
+    "node": "v26.13.1",
+    "browser": "Google Chrome 157.0.8103.78 ",
+    "caddy": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE="
+  },
+  "deployment": {
+    "sha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
+    "swift": {
+      "walletUrl": "https://wallet-pilot.localhost:29444/swift-wallet.html",
+      "legacyWalletUrl": ""
+    },
+    "assets": [
+      {
+        "path": "asset-manifest.json",
+        "sha256": "468db7ffe28a7b3f45940ea791c281821c4a8e2819b1d55655a2e610f980679f"
+      },
+      {
+        "path": "index.html",
+        "sha256": "52f557ae49821c82f76721904c848a73c9dc84f24c357fd5b0a7036622dcff02"
+      },
+      {
+        "path": "styles.css",
+        "sha256": "6e011908d7633c65dc8edee33e678165cb134bf68c66a2df55d4aba8b4bca08e"
+      },
+      {
+        "path": "assets/main-Q7VRGKEQ.js",
+        "sha256": "71cb213c4ef32e2a9d2ac9479b37cb4aeb940861a75aac268d174d4ac562a1a8"
+      },
+      {
+        "path": "assets/crypto-worker-XJOPNAI2.js",
+        "sha256": "646ffee47b4d68ff60659077efae5b6ca4432b834deab7153d4a45f28841113f"
+      },
+      {
+        "path": "operator-pin.bin",
+        "sha256": "69c0f3b6a842dcb4fa4a7f3eed19317d3a2d4c52c33ec6d1d1a8e2ce917bb74f"
+      }
+    ]
+  },
+  "swiftSource": {
+    "gitBase": "7569e91dd807ea9afc714939d91c96a8ac687bbf",
+    "sourceFileManifestSha256": "e3f68096b4913a52524c0eb840bca451ba3bbc08e3fdb9f68e3002b59a8b95d3",
+    "rust": "1.98.1",
+    "civetweb": "d7ba35bbb649209c66e582d5a0244ba988a15159",
+    "nativeFrontierTest": "1 passed"
+  },
+  "deliverySha256": {
+    "bin/swift-pq-server": "ab6a5323beb317d3c81283d68db4e2004fd4ae62e02506d1592266d3fa0c4d74",
+    "bin/swift-pq-tool": "a216bf5a0d92062000a5523ca9d438164e6172c61efb77a202573aeb9c6e3a6d",
+    "wallet/swift-wallet.html": "5b382a463992cc8afdcc5cfee0e4e1393de87bdc18a7ff55ad554dc61810343a",
+    "proxy.Caddyfile": "e4ed6a56b5e174472ba62ea96e71a5074deb5d519c4f1d13dfa587ddd3595065",
+    "units/chaff-swift27-chaff.service": "d10271a8b71d358c0ded64e070cf7ced5325cfb459ee70da5b83a7db475760f4",
+    "units/chaff-swift27-ledger.service": "5388890ad398de06700bb0cc74c2d3d67e0ce0f70049bed6b95402b228c9d245",
+    "units/chaff-swift27-authority.service": "0d9d82d0cc2eb7459734b586b29c8faeb42f61603cdb1566c78f8e2c50c42eb9",
+    "units/chaff-swift27-proxy.service": "f3ce575c8c07e4cae397ea2dd216b8c05c5be1993058280c5c9a88a262f03df6",
+    "public/pilot-ca.pem": "710637996a515e597b7d39388d011f8c45fd5d5bcd3b31ce08d664bf7204448f"
+  },
+  "storage": {
+    "appAndLedger": "WSL2 ext4 VHD on physical disk C:",
+    "chaffGuardAndPin": "Dedicated ext4 loop volume backed by E:",
+    "checkpointAuthority": "Dedicated ext4 loop volume backed by F:, with its own database, signing seed and service account",
+    "restoreBoundary": "The ledger service and backup operator could not read the authority database or seed. The authority stayed online during stale-ledger and Chaff restore tests.",
+    "administrativeScope": "Distinct service and backup identities on one shared Windows/WSL host. Host administration and trust are shared."
+  },
+  "browser": {
+    "wrongNetworkPinRejected": true,
+    "explicitSendRequired": true,
+    "ledger": {
+      "issued": 50,
+      "normal": 13,
+      "recovered": 7,
+      "payerBalance": 30,
+      "lostAcknowledgement": 503,
+      "unavailableDuringPending": 503,
+      "startingSequence": 17,
+      "confirmedSequence": 20,
+      "duplicateSequence": 20,
+      "reopenedCursor": 19,
+      "walletRepostedOriginal": true,
+      "operatorReplayedOriginal": true
+    },
+    "chaff": {
+      "originalEpoch": 1,
+      "restoredEpoch": 2,
+      "signedMessagesReadable": true,
+      "walletReceiptsVerifiedAfterRestart": 2
+    }
+  },
+  "recovery": {
+    "attemptedStaleChaffAndLedgerClones": 2,
+    "staleListenersOpened": 0,
+    "currentClonesVerifiedOffline": 2,
+    "chaffGuardCounters": [
+      17,
+      19
+    ],
+    "services": {
+      "chaffActive": true,
+      "walletServed": true,
+      "ledgerActive": true,
+      "authorityActive": true,
+      "relayListening": false,
+      "loopbackOnly": true,
+      "checkpointRevalidatedAfterAuthorityRestart": 20,
+      "cleanedPreviousAttemptCopies": true,
+      "currentPrivateBackupFiles": 3
+    }
+  },
+  "copyControl": {
+    "filesystemDenials": 64,
+    "inaccessibleHttpsCopyPathChecks": 27,
+    "allowedOrDeniedOrigin": "Unrelated browser Origin returned 403. Exact wallet Origin and originless local operator requests worked.",
+    "noStoreNoAgeOnAllOrigins": true,
+    "ingressClosedForCopyAndRestore": true,
+    "inventory": [
+      {
+        "copy": "pre-change/chaff.db",
+        "bytes": 1855488,
+        "sha256": "e04da9f8ddac0efc4543a98a8107e5e3474c5d4f6c1713005b5c9cece2ed0d54"
+      },
+      {
+        "copy": "pre-change/ledger.db",
+        "bytes": 6598656,
+        "sha256": "7b787801eb9b2023ccbfece2bb7db9b42c3aaaf955f14068105e77ff604c76be"
+      },
+      {
+        "copy": "pre-change/mirror.db",
+        "bytes": 16384,
+        "sha256": "b1e0713876197b866ab46b32d2997df90b28cf5d4eef7e8aaff1248a12567547"
+      },
+      {
+        "copy": "current/chaff.db",
+        "bytes": 2015232,
+        "sha256": "c1db65fb8cce5caa3a98b8df11c03634a992b091db7e823a8e5be8553085e7a7"
+      },
+      {
+        "copy": "current/ledger.db",
+        "bytes": 7692288,
+        "sha256": "b464d58126690dcca5babacffc402addb7404d0b3b95812ebb9f0d21f2a4bfb2"
+      },
+      {
+        "copy": "current/mirror.db",
+        "bytes": 16384,
+        "sha256": "0eb94c00708638375febb62a80f1b93bbe206960820da5d8be12d33f2aaad8fa"
+      }
+    ],
+    "disposition": "Three current Chaff/ledger/mirror snapshots are retained in backup-operator quarantine. Stale snapshots and verification clones from all attempts were removed."
+  },
+  "reruns": [
+    "After an ingress restart the client cleared the verified archive. The drill was corrected to reverify it before accepting a wallet return.",
+    "Restore clones were moved to managed systemd processes for graceful shutdown.",
+    "The strict Origin matcher was placed before the ledger handler in an explicit Caddy route and verified as HTTP 403.",
+    "Empty SQLite WAL sidecars created by verification were checked and removed from the quarantined copies."
+  ],
+  "pending": [
+    "Operator acceptance of this pilot evidence.",
+    "Independent review of Chaff and of SWIFT as a real-value system.",
+    "Production hosts and external administrative boundaries, production backup and key recovery approval, and outstanding release matrix evidence."
+  ],
+  "localLogSha256": {
+    "test-results/shkl-pilot-20261127/chaff-deployment.json": "27556bc0bc5af435ad51b8d88bd8c2b8e3c36f4338fe0febc965432ddb5dd783",
+    "test-results/shkl-pilot-20261127/browser-result.json": "a19e2d1bb5dd37e2c9de3ce95a92ae9cc112296849a450543fcb46fbb38a0c3c",
+    "test-results/shkl-pilot-20261127/browser.log": "4f9ebb11ad3096b2d223613e5c705563768bc54437a462102789cb1f2f9ee9e8",
+    "test-results/shkl-pilot-20261127/operator.log": "07f28626a0086eb5ff9d1c70f22de90c6e9e5b35f71c3019e9136e36f767b0b7",
+    "test-results/shkl-pilot-20261127/installed-health.json": "d5aba96e279bbc1fa5fecfa78a307caf4c1d4847bfb57b6002d855d069bad43f",
+    "test-results/shkl-pilot-20261127/swift-source-sha256.txt": "e3f68096b4913a52524c0eb840bca451ba3bbc08e3fdb9f68e3002b59a8b95d3",
+    "test-results/shkl-pilot-20261127/swift-final-build.log": "cf03fe0da770e810d0a29738f6d5fb6f4daa9bd9dc6167adfe47577e554ef78c",
+    "test-results/shkl-pilot-20261127/delivered-sha256.txt": "02ec6bf3b3c86612d87f0963d8966d9e7da72f8df3e1e396dd632014d6909bb1",
+    "test-results/shkl-pilot-20261127/provenance-versions.txt": "0fe4c45a8933c5020fcd380718d288233c21ec03386c5b6891b0a8d39e257fdb",
+    "test-results/shkl-pilot-20261127/drill.mjs": "09df3711944e2052d5b58e8906bfd5cd507de062d6ddf173923d125208212c31",
+    "test-results/shkl-pilot-20261127/orchestrate-fixed.sh": "c4fa86b5a0186bcfccf716b2c8415e163c52cd865bc251fc3a4cc17a6a92994d",
+    "test-results/shkl-pilot-20261127/stale-chaff.log": "a541a21f5f05e73f241dcda192752c8eeea5b14a0dff75ee26ba10d23bf0d715",
+    "test-results/shkl-pilot-20261127/stale-ledger.log": "accf6a413c61f88ceac8b5c1cb3b189e1067e863e33d6f5bd22e6563273fb905",
+    "test-results/shkl-pilot-20261127/browser-first-attempt.log": "b6334d7d239eef3398ebc5d0834314e79399e9583d271f6801da734204cf6b7e",
+    "test-results/shkl-pilot-20261127/operator-second-attempt.log": "cd3a76649bc46dbbd56d76fd06716aebac11e5779b42b98fd2b44e64d6062754",
+    "test-results/shkl-pilot-20261127/operator-fourth-attempt.log": "2a82f165ad2bbae518579d72c14d67d29980f8b9852e6167fc49be4d8118c5a4",
+    "test-results/shkl-pilot-20261127/operator-cors-verified.log": "fec42eef2378875a4804664b9f8a104a3d7415097c244336bf4635f8e4bf0846"
+  }
+}

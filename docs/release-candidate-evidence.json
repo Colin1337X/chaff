@@ -1,0 +1,201 @@
+{
+  "revision": "af0bddcbb8db8f9cb32b0716de190258bbe89fa4ff4c72330170df8f2817e05c",
+  "assembledOn": "2026-11-27",
+  "scope": "Production candidate with installed private synthetic Chaff/SWIFT pilot evidence",
+  "runManifest": {
+    "path": "release-artifacts/production-candidate-20261127.json",
+    "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+  },
+  "results": {
+    "T01": {
+      "command": "node --test test/unit test/integration test/scaffold",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "pass",
+      "exitCode": 0,
+      "observed": "Pinned crypto vectors, key-derivation parity and integrated worker operations passed.",
+      "omissions": []
+    },
+    "T10": {
+      "command": "node --test test/unit test/integration test/scaffold",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "pass",
+      "exitCode": 0,
+      "observed": "Guarded freeze, publication, stage-write and retired-object cleanup ran in isolated fixtures.",
+      "omissions": []
+    },
+    "CADDY_FREEZE": {
+      "command": "node --test test/unit test/integration test/scaffold",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "pass",
+      "exitCode": 0,
+      "observed": "Pinned Caddy local HTTPS freeze regressions checked upstream closure and rejection of old signed requests.",
+      "omissions": []
+    },
+    "T16": {
+      "command": "playwright test --grep T13|T16",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "partial",
+      "exitCode": null,
+      "observed": "Local Chromium virtual-device workflows are recorded in the individual runs.",
+      "omissions": [
+        "Repeat required browser, hardware and device workflows for the production build and ingress."
+      ]
+    },
+    "SUPPLY_CHAIN": {
+      "command": "npm ci --ignore-scripts; npm audit --omit=dev; npm audit signatures --omit=dev",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "partial",
+      "exitCode": null,
+      "observed": "Empty-cache install, production advisory check, 30 registry signatures and 22 attestations verified.",
+      "omissions": [
+        "Full Playwright registry attestation lookup failed.",
+        "Complete third-party notices and deployment supply-chain review."
+      ]
+    },
+    "SHKL_TRANSFERS": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Ubuntu 26.04 WSL2, installed Caddy/systemd, ext4 app and separate ext4 guard/authority volumes",
+      "runtime": "Node 26.13.1, Caddy 2.11.9, Chromium 157, Rust 1.98.1",
+      "owner": "Local production-like pilot verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/synthetic-shkl-pilot-20261127.json",
+        "sha256": "34cb9ae0383a0f32fc5af668c852064e3492ba8544173232f8165175010d38dd"
+      },
+      "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
+      "command": "Installed pilot Chromium and operator drill through Chaff, SWIFT wallet and ledger HTTPS origins",
+      "observed": "Two synthetic payments were verified in Chaff. A lost witness acknowledgement left the ledger unavailable until restart, recovered once, and accepted the exact retransmission without advancing the checkpoint. Wallet reopen and both receipts verified again after the Chaff archive rotation and service restart.",
+      "omissions": [
+        "Independent real-value review, production origin and host controls, and operator acceptance for the exact production artifacts."
+      ],
+      "deliverySha256": {
+        "wallet": "5b382a463992cc8afdcc5cfee0e4e1393de87bdc18a7ff55ad554dc61810343a",
+        "ledger": "ab6a5323beb317d3c81283d68db4e2004fd4ae62e02506d1592266d3fa0c4d74",
+        "checkpointAuthority": "ab6a5323beb317d3c81283d68db4e2004fd4ae62e02506d1592266d3fa0c4d74"
+      }
+    },
+    "A01": {
+      "command": "node --test test/unit test/integration test/scaffold",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "open",
+      "exitCode": null,
+      "observed": "Independent review remains pending.",
+      "omissions": [
+        "Review the exact candidate and its release evidence."
+      ]
+    },
+    "INDEPENDENT_REVIEW": {
+      "command": "node --test test/unit test/integration test/scaffold",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "open",
+      "exitCode": null,
+      "observed": "Independent protocol and implementation review remains pending.",
+      "omissions": [
+        "Review Chaff and the SWIFT real-value network and implementation."
+      ]
+    },
+    "PRIVACY_RETENTION": {
+      "command": "node --test test/unit test/integration test/scaffold",
+      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "owner": "Local candidate implementation and verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/production-candidate-20261127.json",
+        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+      },
+      "status": "open",
+      "exitCode": null,
+      "observed": "Production copy and retention controls remain pending.",
+      "omissions": [
+        "Approve effective backup, custody and data-retention arrangements for the production deployment."
+      ]
+    },
+    "OPERATOR_ACCEPTANCE": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Ubuntu 26.04 WSL2, installed Caddy/systemd, ext4 app and separate ext4 guard/authority volumes",
+      "runtime": "Node 26.13.1, Caddy 2.11.9, Chromium 157, Rust 1.98.1",
+      "owner": "Local production-like pilot verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/synthetic-shkl-pilot-20261127.json",
+        "sha256": "34cb9ae0383a0f32fc5af668c852064e3492ba8544173232f8165175010d38dd"
+      },
+      "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
+      "command": "Installed pilot hosts and delivery SHA-256 checks",
+      "observed": "Chaff, wallet, ledger and checkpoint authority were tested with synthetic balances on the same host.",
+      "omissions": [
+        "Operator approval for this pilot and separate acceptance of the production deployment."
+      ]
+    },
+    "CONTROLLED_COPIES": {
+      "status": "partial",
+      "exitCode": 0,
+      "platform": "Ubuntu 26.04 WSL2, installed Caddy/systemd, ext4 app and separate ext4 guard/authority volumes",
+      "runtime": "Node 26.13.1, Caddy 2.11.9, Chromium 157, Rust 1.98.1",
+      "owner": "Local production-like pilot verification",
+      "date": "2026-11-27",
+      "artifact": {
+        "path": "release-artifacts/synthetic-shkl-pilot-20261127.json",
+        "sha256": "34cb9ae0383a0f32fc5af668c852064e3492ba8544173232f8165175010d38dd"
+      },
+      "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
+      "command": "Installed pilot copy-control and isolated restore drill with ingress stopped",
+      "observed": "64 filesystem access denials, 27 denied HTTPS copy paths, stale Chaff and SWIFT copies refused before listening, and verified copies started with the continuously retained guard and authority. The live pilot restarted, retained the winning archive and checkpoint, and kept one verified copy set in private quarantine.",
+      "omissions": [
+        "Deployment operator sign-off and reproduction under the actual production storage, access and retention controls."
+      ]
+    }
+  }
+}
