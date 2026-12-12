@@ -278,9 +278,46 @@
       },
       "tests": [
         "✔ T15 the database mailbox rejects excess work and resumes normal admission",
-        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable"
+        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable",
+        "✔ T15 full archive, competing migrations and sustained service capacity",
+        "✔ T15 per-device staging quota rejects overflow while the peer can still stage",
+        "✔ T10/T11 a quarantined stale app backup cannot start against the current guard",
+        "✔ T10 abrupt service exit after an acknowledged freeze preserves the lock",
+        "✔ T10 interruption at each guarded freeze commit boundary preserves the expected startup gate"
       ],
-      "capacity": {}
+      "capacity": {
+        "archive-full": {
+          "rows": 32,
+          "slots": 4106,
+          "appBytes": 274296832,
+          "walBytes": 12673152,
+          "elapsedMs": 917746,
+          "p95Ms": 33.947647,
+          "queueHighWater": 2
+        },
+        "published": {
+          "slots": 4106,
+          "appBytes": 820916224,
+          "walBytes": 19640072,
+          "elapsedMs": 4063873,
+          "p95Ms": 31.539199,
+          "queueHighWater": 3
+        },
+        "complete": {
+          "appBytes": 820916224,
+          "walBytes": 19640072,
+          "elapsedMs": 4254795,
+          "p95Ms": 31.522815,
+          "queueHighWater": 3,
+          "retiredSlots": 0,
+          "reads": 557,
+          "retained": {
+            "slots": 4106,
+            "bytes": 268435456
+          },
+          "freelist": 132700
+        }
+      }
     },
     "windowsQuota": {
       "tests": 1,
@@ -425,7 +462,7 @@
         "lastReleaseToFreezeAckMs": 19
       }
     },
-    "windowsState": "results pending",
+    "windowsState": "completed",
     "wslState": "completed",
     "wslOsEnospc": true,
     "wslSetupRetries": "The bounded OS ENOSPC check passed in its dedicated 32 MiB tmpfs after the combined invocation used the wrong fixture root. The entrypoint test passed with an unpinned development build."

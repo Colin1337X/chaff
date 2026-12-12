@@ -4,7 +4,7 @@
   "scope": "Local validation of the current pinned synthetic Chaff/SWIFT candidate. Production controls and sign-off remain open.",
   "runManifest": {
     "path": "release-artifacts/candidate-20261212.json",
-    "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+    "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
   },
   "results": {
     "T02": {
@@ -21,7 +21,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T03": {
@@ -38,7 +38,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T05": {
@@ -55,7 +55,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T06": {
@@ -72,7 +72,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T07": {
@@ -89,7 +89,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T08": {
@@ -106,7 +106,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T09": {
@@ -123,7 +123,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T12": {
@@ -140,7 +140,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T13": {
@@ -157,7 +157,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T14": {
@@ -174,7 +174,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T11": {
@@ -191,7 +191,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T01": {
@@ -206,7 +206,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T04": {
@@ -221,7 +221,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T10": {
@@ -236,41 +236,37 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T15": {
-      "status": "partial",
-      "exitCode": null,
+      "status": "pass",
+      "exitCode": 0,
       "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
       "runtime": "Node 26.13.1, npm 11.20.0",
       "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold with CHAFF_TEST_FULL_CAPACITY=1",
       "observed": "Mailbox, SQLite exhaustion, full archive and bounded filesystem results are recorded by platform in the run artifact.",
-      "omissions": [
-        "Complete full archive publication, cleanup and restart and the per-device quota on NTFS and ext4."
-      ],
+      "omissions": [],
       "owner": "Local candidate verification",
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "NTFS": {
-      "status": "partial",
-      "exitCode": null,
+      "status": "pass",
+      "exitCode": 0,
       "platform": "Windows 11 NTFS",
       "runtime": "Node 26.13.1, npm 11.20.0",
       "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
       "observed": "Windows Node, browser, fault, restore and capacity runs are itemized in the run artifact.",
-      "omissions": [
-        "Complete the pending NTFS capacity or browser validation."
-      ],
+      "omissions": [],
       "owner": "Local candidate verification",
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "EXT4": {
@@ -285,7 +281,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "T16": {
@@ -302,7 +298,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "BROWSER_MATRIX": {
@@ -319,7 +315,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "HARDWARE_PASSKEYS": {
@@ -334,7 +330,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "CADDY_FREEZE": {
@@ -349,7 +345,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "CONTROLLED_COPIES": {
@@ -366,7 +362,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "SUPPLY_CHAIN": {
@@ -383,7 +379,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "A01": {
@@ -400,7 +396,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "INDEPENDENT_REVIEW": {
@@ -417,7 +413,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "PRIVACY_RETENTION": {
@@ -434,7 +430,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "OPERATOR_ACCEPTANCE": {
@@ -451,7 +447,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       }
     },
     "SHKL_TRANSFERS": {
@@ -468,7 +464,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
+        "sha256": "c9d1962cba664e48ef5c1835845155bc47eff78dcd7081c4b987e5e5d50b4f90"
       },
       "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed"
     }
