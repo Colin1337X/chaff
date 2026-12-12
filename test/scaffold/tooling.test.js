@@ -4,6 +4,7 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { encode } from '../../src/shared/encoding.js';
 
 const root = new URL('../../', import.meta.url);
 
@@ -23,6 +24,8 @@ test('tooling uses the approved exact runtime and dependency pins', async () => 
   assert.deepEqual(pkg.devDependencies, {
     '@playwright/test': '1.65.1',
     esbuild: '0.28.2',
+    'istanbul-lib-coverage': '3.2.2',
+    'istanbul-lib-instrument': '6.0.3',
   });
 });
 
@@ -101,6 +104,22 @@ test('rejected browser inputs leave the last validated output intact', async (t)
       }
     });
   }
+  await t.test('rejects server packages and remote imports without replacing the build', async () => {
+    const name = 'src/client/main.js';
+    const original = await readFile(path.join(fixture, name), 'utf8');
+    try {
+      for (const [source, message] of [
+        ["export { WebSocket } from 'ws';", /Server-only package/],
+        ["import 'https://example.invalid/module.js';", /External or Node import/],
+      ]) {
+        await write(name, source);
+        const result = run();
+        assert.equal(result.status, 1, result.stdout);
+        assert.match(result.stderr, message);
+        assert.deepEqual(await snapshot(), previous);
+      }
+    } finally { await write(name, original); }
+  });
   await t.test('requires both entry mappings in the HTML template', async () => {
     for (const placeholder of ['__MAIN_JS__', '__CRYPTO_WORKER_URL__']) {
       await write('src/client/index.html', template.replace(placeholder, 'missing.js'));
@@ -122,5 +141,18 @@ test('rejected browser inputs leave the last validated output intact', async (t)
     assert.equal(rejected.status, 1);
     assert.match(rejected.stderr, /trusted HTTPS/);
     assert.deepEqual(await snapshot(), configured);
+  });
+  await t.test('embeds the configured public admission pin', async () => {
+    await mkdir(path.join(fixture, 'src/shared'));
+    for (const file of ['encoding.js', 'errors.js']) {
+      await copyFile(new URL('src/shared/' + file, root), path.join(fixture, 'src/shared', file));
+    }
+    const publicPin = encode('OperatorPin', { installationId: new Uint8Array(32).fill(4),
+      publicKey: new Uint8Array(2592).fill(5) });
+    const pinPath = path.join(fixture, 'fixture.pin');
+    await writeFile(pinPath, publicPin);
+    const result = run({ CHAFF_ADMISSION_PIN_FILE: pinPath });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(await readFile(path.join(output, 'operator-pin.bin')), Buffer.from(publicPin));
   });
 });

@@ -60,6 +60,20 @@ async function fixture(t) {
 
 test('release checker validates declared supporting evidence and the run manifest', async (t) => {
   const { run, write, ledger, save } = await fixture(t);
+  const badArgs = run('unknown');
+  assert.equal(badArgs.status, 2);
+  assert.match(badArgs.stderr, /Usage:/);
+  const missing = run('pilot', '--evidence', 'missing.json');
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /Evidence ledger is missing/);
+  await write('outside.txt', 'reviewed evidence');
+  ledger.results.T01.artifact = { ...fixtureArtifact, path: '../outside.txt' };
+  await save();
+  const outside = run('pilot');
+  assert.equal(outside.status, 1);
+  assert.match(outside.stderr, /Missing complete evidence for T01/);
+  ledger.results.T01.artifact = fixtureArtifact;
+  await save();
   let result = run('pilot');
   assert.equal(result.status, 0, result.stderr);
   await write('docs/support.txt', 'original supporting evidence');

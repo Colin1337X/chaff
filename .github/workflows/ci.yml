@@ -40,24 +40,38 @@ jobs:
         run: npm run build
       - name: Run Node tests with coverage
         id: node-tests
+        env:
+          CHAFF_COVERAGE_DIR: ${{ runner.temp }}/chaff-coverage
         run: |
           export CHAFF_TEST_CADDY="$RUNNER_TEMP/caddy"
           export CHAFF_TEST_CHROME="$(node --input-type=module -e 'import { chromium } from "@playwright/test"; console.log(chromium.executablePath());')"
-          node --test --experimental-test-coverage --test-coverage-include-all \
-            --test-coverage-include='src/**/*.js' --test-coverage-include='scripts/**/*.mjs' \
-            --test-reporter=spec --test-reporter-destination=stdout \
-            --test-reporter=lcov --test-reporter-destination="$RUNNER_TEMP/chaff.lcov" \
-            test/unit test/integration test/scaffold
+          export CHAFF_TEST_RESTORE_GUARD_ROOT="$(mktemp -d /dev/shm/chaff-guard.XXXXXXXX)"
+          export CHAFF_TEST_RESTORE_QUARANTINE_ROOT="$(mktemp -d "$RUNNER_TEMP/chaff-restore.XXXXXXXX")"
+          export NODE_OPTIONS="--import=\"$GITHUB_WORKSPACE/test/helpers/coverage-node.mjs\""
+          npm test
       - name: Run browser workflows
+        id: browser-tests
         if: ${{ !cancelled() && steps.node-tests.outcome != 'skipped' }}
-        run: npm run test:e2e
+        env:
+          CHAFF_COVERAGE_DIR: ${{ runner.temp }}/chaff-coverage
+        run: |
+          export NODE_OPTIONS="--import=\"$GITHUB_WORKSPACE/test/helpers/coverage-node.mjs\""
+          npm run test:e2e
+      - name: Summarize combined coverage
+        id: coverage
+        if: ${{ !cancelled() && steps.browser-tests.outcome == 'success' }}
+        env:
+          CHAFF_COVERAGE_DIR: ${{ runner.temp }}/chaff-coverage
+        run: node test/helpers/coverage-report.mjs | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish coverage report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.coverage.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: chaff-node-coverage
-          path: ${{ runner.temp }}/chaff.lcov
-          if-no-files-found: ignore
+          name: chaff-combined-coverage
+          path: |
+            ${{ runner.temp }}/chaff-coverage/coverage.lcov
+            ${{ runner.temp }}/chaff-coverage/summary.json
+          if-no-files-found: error
           retention-days: 14
 
   stronger:

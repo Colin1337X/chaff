@@ -14,6 +14,8 @@ import { build } from 'esbuild';
 import { closeDb } from '../../src/server/db.js';
 import { createServer } from '../../src/server/http.js';
 import { decode, encode } from '../../src/shared/encoding.js';
+import { browserCoveragePlugins, captureBrowser, closeBrowser, coverageDirectory, coverageWorkerBanner,
+  instrumentSource, trackWorkerCoverage } from '../helpers/coverage.mjs';
 import { testOperator } from '../helpers/operator.js';
 
 const password = 'synthetic-browser-test-only';
@@ -27,10 +29,13 @@ let swiftService;
 let swiftAuthority;
 let swiftOrigin;
 let swiftHtml;
-let swiftMain;
+let testMain;
 let swiftBoundaryPath;
 const swiftRoot = process.env.CHAFF_TEST_SWIFT_ROOT;
 const swiftRollover = process.env.CHAFF_TEST_SWIFT_ROLLOVER === '1';
+const bridgeNetwork = 'a'.repeat(64);
+const bridgeAddress = 'sw2_' + 'A'.repeat(2198);
+const bridgeReceipt = 'swift-shkl:2:receipt:' + bridgeNetwork + ':' + 'b'.repeat(64) + ':' + 'c'.repeat(64) + ':7';
 
 async function freePort() {
   const reserve = tcpServer().listen(0, '127.0.0.1');
@@ -75,6 +80,8 @@ test.beforeAll(async () => {
   const { cryptoWorker, main } = JSON.parse(await readFile(new URL('asset-manifest.json', clientRoot), 'utf8'));
   const bundle = await build({ entryPoints: [fileURLToPath(new URL('../../src/client/crypto-worker.js', import.meta.url))],
     bundle: true, write: false, format: 'esm', platform: 'browser', target: 'es2022',
+    plugins: browserCoveragePlugins,
+    banner: coverageWorkerBanner,
     define: { __CHAFF_ADMISSION_PIN__: JSON.stringify(Buffer.from(encode('OperatorPin', pin)).toString('base64url')) } });
   const tls = { key: await readFile(key), cert: await readFile(cert) };
   if (swiftRoot) {
@@ -187,14 +194,42 @@ test.beforeAll(async () => {
     swiftProxy.listen(0, '127.0.0.1');
     await once(swiftProxy, 'listening');
     swiftOrigin = 'https://localhost:' + swiftProxy.address().port;
-    swiftMain = (await build({ entryPoints: [fileURLToPath(new URL('../../src/client/main.js', import.meta.url))],
-      bundle: true, write: false, format: 'esm', platform: 'browser', target: 'es2022',
-      define: { __CRYPTO_WORKER_URL__: JSON.stringify('./' + cryptoWorker.split('/').at(-1)),
-        __CHAFF_SWIFT_WALLET_URL__: JSON.stringify(swiftOrigin), __CHAFF_SWIFT_V1_WALLET_URL__: '""' } })).outputFiles[0].contents;
+  } else {
+    swiftProxy = createHttps(tls, (_req, res) => {
+      res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
+      res.end(`<!doctype html><title>Synthetic wallet bridge</title><output role="status"></output>
+        <button disabled>Return result</button><script type="module">
+        const chaff = ${JSON.stringify(origin)};
+        const token = new URLSearchParams(location.hash.slice(1)).get('token');
+        const status = document.querySelector('output');
+        const button = document.querySelector('button');
+        let text;
+        addEventListener('message', ({ origin, source, data }) => {
+          if (origin !== chaff || source !== opener || data?.token !== token) return;
+          if (data.type === 'swift-shkl/v2-request') {
+            status.textContent = data.kind === 'verify' ? 'Verify ' + data.amount : data.kind;
+            if (data.kind === 'verify') return;
+            text = data.kind === 'address' ? ${JSON.stringify('swift-shkl:2:address:' + bridgeNetwork + ':' + bridgeAddress)}
+              : ${JSON.stringify(bridgeReceipt)};
+            button.disabled = false;
+          } else if (data.type === 'swift-shkl/v2-ack') status.textContent = 'Returned';
+        });
+        button.addEventListener('click', () => opener.postMessage({ type: 'swift-shkl/v2', token, text }, chaff));
+        opener.postMessage({ type: 'swift-shkl/v2-ready', token }, chaff);
+        </script>`);
+    });
+    swiftProxy.listen(0, '127.0.0.1');
+    await once(swiftProxy, 'listening');
+    swiftOrigin = 'https://localhost:' + swiftProxy.address().port;
   }
+  testMain = (await build({ entryPoints: [fileURLToPath(new URL('../../src/client/main.js', import.meta.url))],
+    bundle: true, write: false, format: 'esm', platform: 'browser', target: 'es2022',
+    plugins: browserCoveragePlugins,
+    define: { __CRYPTO_WORKER_URL__: JSON.stringify('./' + cryptoWorker.split('/').at(-1)),
+      __CHAFF_SWIFT_WALLET_URL__: JSON.stringify(swiftOrigin), __CHAFF_SWIFT_V1_WALLET_URL__: '""' } })).outputFiles[0].contents;
   proxy = createHttps(tls, (req, res) => {
-    if (swiftMain && req.url === '/' + main && req.method === 'GET') {
-      res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' }).end(swiftMain);
+    if (testMain && req.url === '/' + main && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' }).end(testMain);
       return;
     }
     if (req.url === '/' + cryptoWorker && req.method === 'GET') {
@@ -257,6 +292,7 @@ test.afterAll(async () => {
 
 async function browserDevice(browser, viewport) {
   const context = await browser.newContext({ ignoreHTTPSErrors: true, viewport });
+  await trackWorkerCoverage(context);
   const page = await context.newPage();
   const devtools = await context.newCDPSession(page);
   await devtools.send('WebAuthn.enable');
@@ -265,6 +301,13 @@ async function browserDevice(browser, viewport) {
       hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true },
   });
   return { page, context, devtools, authenticatorId };
+}
+
+async function serveBrowserModule(context, name, source) {
+  const result = await build({ entryPoints: [fileURLToPath(new URL('../../src/client/' + source, import.meta.url))],
+    bundle: true, write: false, format: 'esm', platform: 'browser', target: 'es2022', plugins: browserCoveragePlugins });
+  await context.route('**/' + name, (route) => route.fulfill({ contentType: 'text/javascript',
+    body: Buffer.from(result.outputFiles[0].contents) }));
 }
 
 async function register(page, handle) {
@@ -291,7 +334,7 @@ async function pin(page, handle, digest) {
   await expect(page.getByText(handle + ' · fingerprint verified')).toBeVisible();
 }
 
-async function openVerifiedConversation(alice, bob, aliceHandle, bobHandle) {
+async function acceptInvitation(alice, bob, aliceHandle, bobHandle) {
   const one = await register(alice, aliceHandle);
   const two = await register(bob, bobHandle);
   await alice.getByRole('link', { name: 'Inbox', exact: true }).click();
@@ -306,9 +349,14 @@ async function openVerifiedConversation(alice, bob, aliceHandle, bobHandle) {
   await expect(bob.getByRole('button', { name: /Accepted invitation/ })).toBeVisible();
   await alice.getByRole('button', { name: 'Refresh conversations' }).click();
   await alice.getByRole('button', { name: /Accepted invitation/ }).click();
+  return [one, two];
+}
+
+async function openVerifiedConversation(alice, bob, aliceHandle, bobHandle) {
+  const devices = await acceptInvitation(alice, bob, aliceHandle, bobHandle);
   await alice.getByRole('button', { name: 'Open accepted conversation' }).click();
   await alice.getByRole('button', { name: 'Verify and open archive' }).click();
-  return [one, two];
+  return devices;
 }
 
 async function logIn(page, handle) {
@@ -467,8 +515,268 @@ test('SHKL payments and receipts survive a wallet reopen in Chaff', async ({ bro
     const name = swift.rollover ? 'Send V3 across depth 20, reopen, and send V4' : 'Verify two sealed SHKL payments';
     await test.step(name, () => checkSwift(alice, bob));
   } finally {
-    await Promise.all(devices.map(({ context }) => context.close()));
+    await Promise.all(devices.map(({ context }) => closeBrowser(context)));
   }
+});
+
+test('account recovers from canceled passkey and an incorrect vault key with a persistent theme', async ({ browser }) => {
+  const { page, context } = await browserDevice(browser);
+  try {
+    const { secret } = await register(page, 'ui_account_recovery');
+    await page.getByRole('button', { name: 'Appearance' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Appearance' });
+    await expect(dialog.getByRole('radio', { name: 'Relay' })).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByRole('radio', { name: 'Paper' })).toBeChecked();
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await page.getByRole('link', { name: 'Account', exact: true }).click();
+    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+    await captureBrowser(page);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'paper');
+    await page.evaluate(() => {
+      const get = navigator.credentials.get.bind(navigator.credentials);
+      navigator.credentials.get = async (...args) => {
+        navigator.credentials.get = get;
+        throw new DOMException('Synthetic passkey cancellation', 'NotAllowedError');
+      };
+    });
+    await page.getByLabel('Account handle').fill('ui_account_recovery');
+    await page.getByLabel('Password', { exact: true }).fill(password);
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(page.getByRole('alert')).toHaveText('The passkey prompt was canceled or timed out.');
+    await logIn(page, 'ui_account_recovery');
+    await page.getByLabel('Vault key', { exact: true }).fill('1'.repeat(64));
+    await page.getByRole('button', { name: 'Unlock vault' }).click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Lock vault', exact: true })).toHaveCount(0);
+    await page.getByLabel('Vault key', { exact: true }).fill(secret);
+    await page.getByRole('button', { name: 'Unlock vault' }).click();
+    await expect(page.getByRole('button', { name: 'Lock vault', exact: true })).toBeVisible();
+  } finally { await closeBrowser(context); }
+});
+
+test('wallet handoff preserves a draft and shares a receipt only on explicit send', async ({ browser }) => {
+  test.skip(Boolean(swiftRoot), 'Uses the local synthetic wallet bridge fixture');
+  const payer = await browserDevice(browser);
+  const receiver = await browserDevice(browser);
+  try {
+    const { page: alice } = payer;
+    const { page: bob } = receiver;
+    await openVerifiedConversation(alice, bob, 'bridge_alice', 'bridge_bob');
+    await bob.getByRole('button', { name: 'Refresh conversations' }).click();
+    await bob.getByRole('button', { name: 'Verify and open archive' }).click();
+    const input = (page) => page.getByRole('textbox', { name: 'Message' });
+    const open = async (page, label, status) => {
+      const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('button', { name: label, exact: true }).click()]);
+      await expect(popup.getByRole('status')).toHaveText(status);
+      return popup;
+    };
+    await input(bob).fill('Unsent note');
+    const address = await open(bob, 'Share SWIFT wallet address', 'address');
+    await address.getByRole('button', { name: 'Return result' }).click();
+    await expect(address.getByRole('status')).toHaveText('Returned');
+    await expect(input(bob)).toHaveValue('Unsent note');
+    await bob.getByRole('button', { name: 'Add wallet result to composer' }).click();
+    await expect(input(bob)).toHaveValue('Unsent note');
+    await input(bob).fill('');
+    await bob.getByRole('button', { name: 'Add wallet result to composer' }).click();
+    await expect(input(bob)).toHaveValue(new RegExp('^swift-shkl:2:address:' + bridgeNetwork));
+    await bob.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(bob.locator('.footer-status')).toHaveText('Message persisted');
+    await alice.getByRole('button', { name: 'Check for messages' }).click();
+    const transfer = await open(alice, 'Send SHKL in SWIFT', 'transfer');
+    await transfer.getByRole('button', { name: 'Return result' }).click();
+    await expect(transfer.getByRole('status')).toHaveText('Returned');
+    await expect(input(alice)).toHaveValue(bridgeReceipt);
+    await bob.getByRole('button', { name: 'Check for messages' }).click();
+    await expect(bob.getByText(/Shared SWIFT receipt/)).toHaveCount(0);
+    await alice.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(alice.locator('.footer-status')).toHaveText('Message persisted');
+    await bob.getByRole('button', { name: 'Check for messages' }).click();
+    await expect(bob.getByText(/Shared SWIFT receipt · 7 SHKL/)).toBeVisible();
+    await open(bob, 'Verify in SWIFT', 'Verify 7');
+  } finally {
+    await Promise.all([closeBrowser(payer.context), closeBrowser(receiver.context)]);
+  }
+});
+
+test('browser retries reuse stored invitation, message and migration state after interrupted requests', async ({ browser }) => {
+  const first = await browserDevice(browser);
+  const second = await browserDevice(browser);
+  const a = first.page;
+  const b = second.page;
+  try {
+    await acceptInvitation(a, b, 'retry_alice', 'retry_bob');
+    let opening;
+    await a.route('**/v1/invite/finish', (route) => {
+      opening = decode('SignedCommand', route.request().postDataBuffer()).command.payload;
+      return route.abort();
+    }, { times: 1 });
+    await a.getByRole('button', { name: 'Open accepted conversation' }).click();
+    await expect(a.getByRole('alert')).toBeVisible();
+    const opened = a.waitForRequest((req) => new URL(req.url()).pathname === '/v1/invite/finish');
+    await a.getByRole('button', { name: 'Open accepted conversation' }).click();
+    expect(decode('SignedCommand', (await opened).postDataBuffer()).command.payload).toEqual(opening);
+    await a.getByRole('button', { name: 'Verify and open archive' }).click();
+
+    let appends = 0;
+    let committed;
+    a.on('request', (req) => { if (new URL(req.url()).pathname === '/v1/append') appends++; });
+    await a.route('**/v1/append', async (route) => {
+      committed = (await route.fetch()).status();
+      await route.abort();
+    }, { times: 1 });
+    await a.getByRole('textbox', { name: 'Message' }).fill('Persist once after an interrupted reply');
+    await a.getByRole('button', { name: 'Send', exact: true }).click();
+    const retry = a.getByRole('button', { name: 'Retry send' });
+    await expect(retry).toBeVisible();
+    expect(committed).toBe(200);
+    await retry.click();
+    await expect(a.locator('.footer-status')).toHaveText('Message persisted');
+    expect(appends).toBe(1);
+    await b.getByRole('button', { name: 'Refresh conversations' }).click();
+    await b.getByRole('button', { name: 'Verify and open archive' }).click();
+    await expect(b.getByText('Persist once after an interrupted reply', { exact: true })).toHaveCount(1);
+
+    await a.getByRole('link', { name: 'Protection', exact: true }).click();
+    a.once('dialog', (dialog) => dialog.accept());
+    await a.getByRole('button', { name: 'Start emergency protection' }).click();
+    await expect(a.getByText('Emergency freeze', { exact: true }).last()).toBeVisible();
+    await a.route('**/v1/recovery/ready', (route) => route.abort(), { times: 1 });
+    const migrate = a.getByRole('button', { name: 'Migrate frozen archive' });
+    await migrate.click();
+    await expect(a.getByRole('alert')).toBeVisible();
+    const db = new DatabaseSync(join(directory, 'app.db'));
+    try {
+      db.exec('PRAGMA busy_timeout=1000');
+      expect(db.prepare('UPDATE candidates SET leaseExpiry=? WHERE state=2').run(Date.now() - 1).changes).toBe(1);
+    } finally { db.close(); }
+    const resume = a.getByRole('button', { name: 'Resume saved migration' });
+    await expect.poll(async () => {
+      await a.getByRole('button', { name: 'Refresh protection state' }).click();
+      return resume.count();
+    }).toBe(1);
+    await resume.click();
+    await migrate.click();
+    await expect(a.locator('.footer-status')).toHaveText('Candidate ready for publication');
+    await expect.poll(async () => {
+      await a.getByRole('button', { name: 'Refresh protection state' }).click();
+      return a.getByText('Archive epoch 2', { exact: true }).count();
+    }).toBe(1);
+  } finally { await Promise.all([closeBrowser(first.context), closeBrowser(second.context)]); }
+});
+
+test('browser vault releases its writer lock and refuses a damaged local record', async ({ browser }) => {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true });
+  try {
+    await serveBrowserModule(context, 'vault-fixture.mjs', 'vault.js');
+    const [first, second] = await Promise.all([context.newPage(), context.newPage()]);
+    await Promise.all([first.goto(origin), second.goto(origin)]);
+    const scope = { accountId: randomBytes(32), deviceId: randomBytes(32) };
+    const conversationId = randomBytes(32);
+    const record = encode('LocalRoot', { conversationId, epoch: 1, archiveId: randomBytes(32), root: randomBytes(32) });
+    const data = {
+      accountId: [...scope.accountId], deviceId: [...scope.deviceId], recordId: [...conversationId], record: [...record],
+      secret: [...randomBytes(32)], keyBox: [...encode('KeyBox', { ...scope, signSecret: randomBytes(4896), kemSecret: randomBytes(3168) })],
+      database: 'chaff-v1/' + scope.accountId.toString('hex') + '/' + scope.deviceId.toString('hex'),
+      slot: 'LocalRoot/' + conversationId.toString('hex'),
+    };
+    const initial = await first.evaluate(async (data) => {
+      const { createVault, unlockVault } = await import('/vault-fixture.mjs');
+      const secret = Uint8Array.from(data.secret);
+      const scope = { accountId: Uint8Array.from(data.accountId), deviceId: Uint8Array.from(data.deviceId) };
+      const absentVault = await unlockVault(secret, scope).catch((error) => error.code);
+      await createVault(secret, Uint8Array.from(data.keyBox));
+      const item = { name: 'LocalRoot', id: Uint8Array.from(data.recordId) };
+      const absentRecord = await unlockVault(secret, null, item).catch((error) => error.code);
+      await createVault(secret, null, [{ name: 'LocalRoot', bytes: Uint8Array.from(data.record) }]);
+      return { absentVault, absentRecord, readback: [...await unlockVault(secret, null, item)] };
+    }, data);
+    expect(initial).toEqual({ absentVault: 'VAULT_LOCKED', absentRecord: 'ABSENT', readback: [...record] });
+    const conflicting = await second.evaluate(async (data) => {
+      const { unlockVault } = await import('/vault-fixture.mjs');
+      return unlockVault(Uint8Array.from(data.secret), { accountId: Uint8Array.from(data.accountId),
+        deviceId: Uint8Array.from(data.deviceId) }).then(() => 'OPEN', (error) => error.code);
+    }, data);
+    expect(conflicting).toBe('CONFLICT');
+    await first.evaluate(async () => (await import('/vault-fixture.mjs')).lockVault());
+    const damaged = await second.evaluate(async (data) => {
+      const { unlockVault } = await import('/vault-fixture.mjs');
+      const secret = Uint8Array.from(data.secret);
+      const scope = { accountId: Uint8Array.from(data.accountId), deviceId: Uint8Array.from(data.deviceId) };
+      await new Promise((resolve, reject) => {
+        const open = indexedDB.open(data.database, 1);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction('records', 'readwrite');
+          const store = tx.objectStore('records');
+          const get = store.get(data.slot);
+          get.onsuccess = () => {
+            const stored = get.result;
+            stored[stored.length - 1] ^= 1;
+            store.put(stored, data.slot);
+          };
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onabort = () => { db.close(); reject(tx.error); };
+        };
+      });
+      await unlockVault(secret, scope);
+      const item = { name: 'LocalRoot', id: Uint8Array.from(data.recordId) };
+      const failed = await unlockVault(secret, null, item).catch((error) => error.code);
+      const locked = await unlockVault(secret, null, item).catch((error) => error.code);
+      return { failed, locked };
+    }, data);
+    expect(damaged).toEqual({ failed: 'VERIFY', locked: 'VAULT_LOCKED' });
+  } finally { await closeBrowser(context); }
+});
+
+test('preview renders all settings pages with disabled controls', async ({ browser }) => {
+  const context = await browser.newContext({ ignoreHTTPSErrors: true });
+  try {
+    await serveBrowserModule(context, 'views-fixture.mjs', 'views.js');
+    const page = await context.newPage();
+    await page.goto(origin);
+    for (const [screen, title] of [['entry', 'Account access'], ['devices', 'Devices'],
+      ['protection', 'Conversation protection'], ['cover', 'Cover traffic']]) {
+      await page.evaluate(async (screen) => {
+        const { render } = await import('/views-fixture.mjs');
+        render({ screen, phase: 'locked' }, document.querySelector('#app'));
+      }, screen);
+      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+      const controls = await page.locator('main :is(button, input)').all();
+      expect(controls.length).toBeGreaterThan(0);
+      for (const control of controls) await expect(control).toBeDisabled();
+    }
+  } finally { await closeBrowser(context); }
+});
+
+test('crypto worker reports malformed requests and acknowledges locking', async ({ browser }) => {
+  const { page, context } = await browserDevice(browser);
+  try {
+    await page.goto(origin + '/#account');
+    const request = (type, payload) => ({ type, payload: [...payload], requestId: [...randomBytes(32)] });
+    const response = await page.evaluate(async (messages) => {
+      const module = document.querySelector('meta[name="crypto-worker"]').content;
+      const worker = new Worker(module, { type: 'module' });
+      const replies = [];
+      for (const { type, payload, requestId } of messages) {
+        const reply = new Promise((resolve, reject) => {
+          worker.addEventListener('message', (event) => resolve(event.data), { once: true });
+          worker.addEventListener('error', reject, { once: true });
+        });
+        worker.postMessage({ type, requestId: Uint8Array.from(requestId), payload: Uint8Array.from(payload) });
+        const { requestId: id, ok, errorCode } = await reply;
+        replies.push({ id: [...id], ok, errorCode });
+      }
+      return replies;
+    }, [request('UNKNOWN', []), request('LOCK', [0]), request('LOCK', encode('W-LOCK', {}))]);
+    expect(response.map(({ ok, errorCode }) => [ok, errorCode])).toEqual([[false, 'INVALID'], [false, 'INVALID'], [true, '']]);
+    expect(new Set(response.map(({ id }) => id.join(','))).size).toBe(3);
+  } finally { await closeBrowser(context); }
 });
 
 test('T16 browser welcome, cooperative rotation and offline emergency adoption', async ({ browser }) => {
@@ -557,6 +865,7 @@ test('T16 browser welcome, cooperative rotation and offline emergency adoption',
     await c.getByRole('button', { name: / · Open$/ }).click();
     await c.getByRole('button', { name: 'Verify and open archive' }).click();
     await expect(c.getByText('<img> verified literal', { exact: true })).toBeVisible();
+    await captureBrowser(c);
     await c.getByRole('link', { name: 'Account', exact: true }).click();
     await c.getByRole('button', { name: 'Lock vault' }).click();
     await expect(c.getByRole('button', { name: 'Unlock vault' })).toBeVisible();
@@ -636,14 +945,15 @@ test('T16 browser welcome, cooperative rotation and offline emergency adoption',
     await b.getByRole('button', { name: 'Save verified attachment' }).click();
     expect(await readFile(await (await rotatedDownload).path())).toEqual(payload);
   } finally {
-    for (const { context } of devices) await context.close();
+    for (const { context } of devices) await closeBrowser(context);
   }
 });
 
 test('T13 cover rotates eligible conversations and shares its rolling budget across real tabs', async ({ browser }) => {
   const context = await browser.newContext({ ignoreHTTPSErrors: true });
   try {
-    const module = await readFile(new URL('../../src/client/cover.js', import.meta.url));
+    const source = await readFile(new URL('../../src/client/cover.js', import.meta.url), 'utf8');
+    const module = coverageDirectory ? instrumentSource(source, 'src/client/cover.js') : source;
     await context.route('**/cover-fixture.js', (route) => route.fulfill({
       body: module, contentType: 'text/javascript',
     }));
@@ -729,6 +1039,7 @@ test('T13 cover rotates eligible conversations and shares its rolling budget acr
     expect(await fire(first)).toBe(true);
     await expect.poll(async () => (await snapshot(first)).timers).toBe(1);
     expect((await snapshot(first)).sent).toHaveLength(16);
+    await captureBrowser(first);
     await first.close();
     await expect.poll(async () => second.evaluate(async () => (await navigator.locks.query()).held.length)).toBe(0);
     await command(second, 'start');
@@ -739,6 +1050,6 @@ test('T13 cover rotates eligible conversations and shares its rolling budget acr
     await command(second, 'stop');
     expect(await fire(second)).toBe(false);
   } finally {
-    await context.close();
+    await closeBrowser(context);
   }
 });

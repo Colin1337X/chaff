@@ -7,6 +7,7 @@ import test from 'node:test';
 import { MessagePort } from 'node:worker_threads';
 import WebSocket from 'ws';
 import { decode, encode } from '../../src/shared/encoding.js';
+import { preparedMessage } from '../helpers/message.js';
 import { fixture, origin } from '../helpers/service.js';
 
 test('T14 a complete signed reset status survives slow session lookup', { timeout: 30_000 }, async (t) => {
@@ -60,15 +61,16 @@ test('T14 WS subscriptions authenticate the origin, CSRF, scope and session', { 
   const convo = await server.publish();
   const url = server.address.replace('http:', 'ws:');
   const denied = (actor, suffix, inputOrigin) => new Promise((resolve, reject) => {
-    const ws = new WebSocket(url + suffix, 'chaff.v1', { origin: inputOrigin, headers: { cookie: actor.cookie } });
+    const ws = new WebSocket(url + suffix, 'chaff.v1', { origin: inputOrigin, headers: { cookie: actor?.cookie ?? '' } });
     ws.on('unexpected-response', (_request, response) => { response.resume(); resolve(response.statusCode); });
     ws.on('error', reject);
     ws.on('open', () => { ws.terminate(); reject(Error('Unexpected authenticated upgrade')); });
   });
   assert.equal(await denied(alice, '/v1/ws', 'https://other.invalid'), 403);
   assert.equal(await denied(alice, '/v1/ws?session=hidden', origin), 403);
-  const connect = async (actor) => {
-    const ws = new WebSocket(url + '/v1/ws', 'chaff.v1', { origin, headers: { cookie: actor.cookie } });
+  assert.equal(await denied(undefined, '/v1/ws', origin), 401);
+  const connect = async (actor, options) => {
+    const ws = new WebSocket(url + '/v1/ws', 'chaff.v1', { origin, headers: { cookie: actor.cookie }, ...options });
     t.after(() => ws.terminate());
     await once(ws, 'open');
     assert.equal(ws.protocol, 'chaff.v1');
@@ -88,14 +90,43 @@ test('T14 WS subscriptions authenticate the origin, CSRF, scope and session', { 
   const oversizedClosed = once(oversized, 'close');
   oversized.send(new Uint8Array(513));
   assert.equal((await oversizedClosed)[0], 1009);
+  const text = await connect(alice);
+  const textClosed = once(text, 'close');
+  text.send('Not a binary subscription');
+  assert.equal((await textClosed)[0], 1008);
+  const slots = [];
+  for (let index = 0; index < 4; index++) slots.push(await connect(alice));
+  assert.equal(await denied(alice, '/v1/ws', origin), 429);
+  const freed = once(slots[0], 'close');
+  slots[0].close();
+  await freed;
+  const replacement = await connect(alice);
+  assert.equal(replacement.readyState, WebSocket.OPEN);
+  for (const slot of [...slots.slice(1), replacement]) slot.terminate();
+
   const good = await connect(bob);
   const goodClosed = once(good, 'close');
   subscribe(good, bob.csrf);
-  good.on('message', (bytes) => {
-    const hint = decode('Hint', bytes);
-    assert.deepEqual(hint.conversationId, Uint8Array.from(convo.conversationId));
-  });
   await wait(60);
+  const message = preparedMessage(convo, alice);
+  for (const object of message.envelopes) ok(await post(alice, 'put', { scope: convo.scope, object }));
+  const notified = once(good, 'message', { signal: AbortSignal.timeout(5000) });
+  ok(await post(alice, 'append', message.append));
+  const [bytes] = await notified;
+  const hint = decode('Hint', bytes);
+  assert.deepEqual(hint.conversationId, Uint8Array.from(convo.conversationId));
+  const silent = await connect(alice, { autoPong: false });
+  subscribe(silent, alice.csrf);
+  const firstPing = Promise.all([once(good, 'ping', { signal: AbortSignal.timeout(5000) }),
+    once(silent, 'ping', { signal: AbortSignal.timeout(5000) })]);
+  const idleClosed = once(silent, 'close', { signal: AbortSignal.timeout(7000) });
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 31_000 });
+  try {
+    await firstPing;
+    t.mock.timers.setTime(Date.now() + 11_000);
+    assert.equal((await idleClosed)[0], 1006);
+    assert.equal(good.readyState, WebSocket.OPEN);
+  } finally { t.mock.timers.reset(); }
   ok(await post(bob, 'logout', {}, { unsigned: true }));
   await goodClosed;
 });
