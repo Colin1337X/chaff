@@ -451,7 +451,42 @@
     },
     "nativeSafari": "Outstanding. No Mac available for platform passkeys and keyboard traversal."
   },
-  "hardware": null,
+  "hardware": {
+    "browser": "158.0.8127.108",
+    "operatorConfirmedWindowsHello": true,
+    "credential": {
+      "deviceType": "singleDevice",
+      "backedUp": false,
+      "transports": [
+        "internal"
+      ]
+    },
+    "attestation": "none",
+    "steps": [
+      {
+        "operation": "register/finish",
+        "status": 200,
+        "serverVerified": true
+      },
+      {
+        "operation": "login/finish",
+        "status": 200,
+        "serverVerified": true
+      },
+      {
+        "operation": "auth/verify",
+        "status": 200,
+        "serverVerified": true
+      }
+    ],
+    "freshUv": {
+      "sessionLevel": 2,
+      "sameSignedInSession": true,
+      "beforeWasFresh": false,
+      "uvWindowSeconds": 300
+    },
+    "retry": "The verification fixture used the wrong request encoding on the first attempt. The corrected page obtained fresh UV after signing back in with the original registered passkey."
+  },
   "installedPilotQuarantine": {
     "files": 3,
     "backupReads": 3,

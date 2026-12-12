@@ -4,7 +4,7 @@
   "scope": "Local validation of the current pinned synthetic Chaff/SWIFT candidate. Production controls and sign-off remain open.",
   "runManifest": {
     "path": "release-artifacts/candidate-20261212.json",
-    "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+    "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
   },
   "results": {
     "T02": {
@@ -21,7 +21,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T03": {
@@ -38,7 +38,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T05": {
@@ -55,7 +55,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T06": {
@@ -72,7 +72,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T07": {
@@ -89,7 +89,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T08": {
@@ -106,7 +106,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T09": {
@@ -123,7 +123,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T12": {
@@ -140,7 +140,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T13": {
@@ -157,7 +157,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T14": {
@@ -174,7 +174,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T11": {
@@ -191,7 +191,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T01": {
@@ -206,7 +206,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T04": {
@@ -221,7 +221,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T10": {
@@ -236,7 +236,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T15": {
@@ -253,7 +253,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "NTFS": {
@@ -270,7 +270,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "EXT4": {
@@ -285,7 +285,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "T16": {
@@ -302,7 +302,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "BROWSER_MATRIX": {
@@ -319,24 +319,22 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "HARDWARE_PASSKEYS": {
-      "status": "partial",
-      "exitCode": null,
+      "status": "pass",
+      "exitCode": 0,
       "platform": "Windows 11 NTFS",
       "runtime": "Node 26.13.1, npm 11.20.0",
       "command": "Interactive Windows Hello passkey drill with server-side UV verification",
-      "observed": "The current loopback Windows Hello fixture was prepared. The historical pilot report records the prior server-verified hardware results.",
-      "omissions": [
-        "Capture current-revision operator-confirmed registration, sign-in and fresh Windows Hello UV."
-      ],
+      "observed": "Windows Hello registration, sign-in and separate fresh verification each returned HTTP 200. The same signed-in session gained a five-minute UV window.",
+      "omissions": [],
       "owner": "Local candidate verification",
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "CADDY_FREEZE": {
@@ -351,7 +349,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "CONTROLLED_COPIES": {
@@ -368,7 +366,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "SUPPLY_CHAIN": {
@@ -385,7 +383,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "A01": {
@@ -402,7 +400,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "INDEPENDENT_REVIEW": {
@@ -419,7 +417,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "PRIVACY_RETENTION": {
@@ -436,7 +434,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "OPERATOR_ACCEPTANCE": {
@@ -453,7 +451,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       }
     },
     "SHKL_TRANSFERS": {
@@ -470,7 +468,7 @@
       "date": "2026-12-12",
       "artifact": {
         "path": "release-artifacts/candidate-20261212.json",
-        "sha256": "f672981911eec6eda05efda0a2935fe76f24bac88a64b645d4b8e2abb7ab5091"
+        "sha256": "3381a88b668066d03eebbf20df76c4a9544a4e569d0432e736d7920354d93047"
       },
       "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed"
     }
