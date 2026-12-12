@@ -88,7 +88,18 @@ jobs:
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Build client
-        run: npm run build
+      - name: Build the configured release candidate
+        env:
+          CHAFF_RELEASE_OPERATOR_PIN_B64: ${{ vars.CHAFF_RELEASE_OPERATOR_PIN_B64 }}
+          CHAFF_SWIFT_WALLET_URL: ${{ vars.CHAFF_RELEASE_SWIFT_WALLET_URL }}
+          CHAFF_SWIFT_V1_WALLET_URL: ${{ vars.CHAFF_RELEASE_SWIFT_V1_WALLET_URL }}
+        run: |
+          if [[ -n "$CHAFF_RELEASE_OPERATOR_PIN_B64" ]]; then
+            pin="$(mktemp "$RUNNER_TEMP/chaff-operator-pin.XXXXXXXX")"
+            printf '%s' "$CHAFF_RELEASE_OPERATOR_PIN_B64" | base64 --decode > "$pin"
+            export CHAFF_ADMISSION_PIN_FILE="$pin"
+          fi
+          npm run build
+          node scripts/release-check.mjs --deployment
       - name: Check stronger release evidence
         run: npm run test:release -- stronger --evidence docs/release-candidate-evidence.json

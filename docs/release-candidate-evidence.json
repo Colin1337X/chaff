@@ -1,201 +1,480 @@
 {
-  "revision": "af0bddcbb8db8f9cb32b0716de190258bbe89fa4ff4c72330170df8f2817e05c",
-  "assembledOn": "2026-11-27",
-  "scope": "Production candidate with installed private synthetic Chaff/SWIFT pilot evidence",
+  "revision": "680993bbb4e760205fc2b9ed424532fd1a1c127b9fb5b67d188fa3a7a4c22c26",
+  "assembledOn": "2026-12-12",
+  "scope": "Local validation of the current pinned synthetic Chaff/SWIFT candidate. Production controls and sign-off remain open.",
   "runManifest": {
-    "path": "release-artifacts/production-candidate-20261127.json",
-    "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
+    "path": "release-artifacts/candidate-20261212.json",
+    "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
   },
   "results": {
-    "T01": {
-      "command": "node --test test/unit test/integration test/scaffold",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
-      "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
-      "status": "pass",
-      "exitCode": 0,
-      "observed": "Pinned crypto vectors, key-derivation parity and integrated worker operations passed.",
-      "omissions": []
-    },
-    "T10": {
-      "command": "node --test test/unit test/integration test/scaffold",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
-      "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
-      "status": "pass",
-      "exitCode": 0,
-      "observed": "Guarded freeze, publication, stage-write and retired-object cleanup ran in isolated fixtures.",
-      "omissions": []
-    },
-    "CADDY_FREEZE": {
-      "command": "node --test test/unit test/integration test/scaffold",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
-      "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
-      "status": "pass",
-      "exitCode": 0,
-      "observed": "Pinned Caddy local HTTPS freeze regressions checked upstream closure and rejection of old signed requests.",
-      "omissions": []
-    },
-    "T16": {
-      "command": "playwright test --grep T13|T16",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
-      "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
+    "T02": {
       "status": "partial",
       "exitCode": null,
-      "observed": "Local Chromium virtual-device workflows are recorded in the individual runs.",
-      "omissions": [
-        "Repeat required browser, hardware and device workflows for the production build and ingress."
-      ]
-    },
-    "SUPPLY_CHAIN": {
-      "command": "npm ci --ignore-scripts; npm audit --omit=dev; npm audit signatures --omit=dev",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
       "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
-      "status": "partial",
-      "exitCode": null,
-      "observed": "Empty-cache install, production advisory check, 30 registry signatures and 22 attestations verified.",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Canonical wire encodings and malformed input rejection ran in Node, and Chromium exercised encoded account, device, and migration operations.",
       "omissions": [
-        "Full Playwright registry attestation lookup failed.",
-        "Complete third-party notices and deployment supply-chain review."
-      ]
-    },
-    "SHKL_TRANSFERS": {
-      "status": "partial",
-      "exitCode": 0,
-      "platform": "Ubuntu 26.04 WSL2, installed Caddy/systemd, ext4 app and separate ext4 guard/authority volumes",
-      "runtime": "Node 26.13.1, Caddy 2.11.9, Chromium 157, Rust 1.98.1",
-      "owner": "Local production-like pilot verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/synthetic-shkl-pilot-20261127.json",
-        "sha256": "34cb9ae0383a0f32fc5af668c852064e3492ba8544173232f8165175010d38dd"
-      },
-      "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
-      "command": "Installed pilot Chromium and operator drill through Chaff, SWIFT wallet and ledger HTTPS origins",
-      "observed": "Two synthetic payments were verified in Chaff. A lost witness acknowledgement left the ledger unavailable until restart, recovered once, and accepted the exact retransmission without advancing the checkpoint. Wallet reopen and both receipts verified again after the Chaff archive rotation and service restart.",
-      "omissions": [
-        "Independent real-value review, production origin and host controls, and operator acceptance for the exact production artifacts."
+        "Record a current Node/browser differential golden-byte run and the outstanding allocation-bound rejection cases."
       ],
-      "deliverySha256": {
-        "wallet": "5b382a463992cc8afdcc5cfee0e4e1393de87bdc18a7ff55ad554dc61810343a",
-        "ledger": "ab6a5323beb317d3c81283d68db4e2004fd4ae62e02506d1592266d3fa0c4d74",
-        "checkpointAuthority": "ab6a5323beb317d3c81283d68db4e2004fd4ae62e02506d1592266d3fa0c4d74"
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
       }
     },
-    "A01": {
-      "command": "node --test test/unit test/integration test/scaffold",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
-      "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
-      "status": "open",
-      "exitCode": null,
-      "observed": "Independent review remains pending.",
-      "omissions": [
-        "Review the exact candidate and its release evidence."
-      ]
-    },
-    "INDEPENDENT_REVIEW": {
-      "command": "node --test test/unit test/integration test/scaffold",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
-      "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
-      "status": "open",
-      "exitCode": null,
-      "observed": "Independent protocol and implementation review remains pending.",
-      "omissions": [
-        "Review Chaff and the SWIFT real-value network and implementation."
-      ]
-    },
-    "PRIVACY_RETENTION": {
-      "command": "node --test test/unit test/integration test/scaffold",
-      "platform": "Windows 11 Pro NTFS and Ubuntu 26.04 WSL2 ext4",
-      "runtime": "Node 26.13.1, npm 11.20.0",
-      "owner": "Local candidate implementation and verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/production-candidate-20261127.json",
-        "sha256": "e3c2fe957979d639105de9a2dbc0e54faafe5db5d1f0f7864caa0eb128e4f68b"
-      },
-      "status": "open",
-      "exitCode": null,
-      "observed": "Production copy and retention controls remain pending.",
-      "omissions": [
-        "Approve effective backup, custody and data-retention arrangements for the production deployment."
-      ]
-    },
-    "OPERATOR_ACCEPTANCE": {
+    "T03": {
       "status": "partial",
-      "exitCode": 0,
-      "platform": "Ubuntu 26.04 WSL2, installed Caddy/systemd, ext4 app and separate ext4 guard/authority volumes",
-      "runtime": "Node 26.13.1, Caddy 2.11.9, Chromium 157, Rust 1.98.1",
-      "owner": "Local production-like pilot verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/synthetic-shkl-pilot-20261127.json",
-        "sha256": "34cb9ae0383a0f32fc5af668c852064e3492ba8544173232f8165175010d38dd"
-      },
-      "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
-      "command": "Installed pilot hosts and delivery SHA-256 checks",
-      "observed": "Chaff, wallet, ledger and checkpoint authority were tested with synthetic balances on the same host.",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "The crypto suite checked malformed inner records, recipient and transition binding, and independent key-derivation encodings.",
       "omissions": [
-        "Operator approval for this pilot and separate acceptance of the production deployment."
-      ]
+        "Record explicit cross-conversation replay and byte-identical ciphertext retry cases across the supported paths."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T05": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "The device suite checked enrollment deadlines, key substitution, welcome, and session invalidation on revocation.",
+      "omissions": [
+        "Record approval races, revocation during migration, and the remaining clock-shift and lost-device cases."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T06": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Signed cells and attachments published atomically. Chromium retried interrupted sends without duplicating transcript entries.",
+      "omissions": [
+        "Record explicit cross-conversation and substituted-chunk rejection against the API."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T07": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "The guard accepted a signed cooperative answer for the exact source. Tests covered restart and fresh acceptance after a stalled replacement.",
+      "omissions": [
+        "Record decline, stale-source and lost or duplicate Offer/Answer variants, and remaining transcript and MAC negative paths."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T08": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Competing Ready candidates elected a single durable winner, and expired candidates could resume or be replaced.",
+      "omissions": [
+        "Record duplicate or wrong-recipient publication variants and the remaining emergency revocation and timeout cases."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T09": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "The migration test rejected corruption during frozen-source verification and durable readback. Chromium resumed a staged migration after interruption.",
+      "omissions": [
+        "Record the explicit omitted-row, swapped-record, truncated-final-chunk and persisted corruption variants."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T12": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Competing and expired recovery candidates respected the single-winner publication and lease rules in the current integration suite.",
+      "omissions": [
+        "Record the remaining exact-cutoff, membership-change and emergency-preemption cases."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T13": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Chromium exercised cover rotation and verified that two real tabs share the rolling cover budget.",
+      "omissions": [
+        "Complete the timing, hint and acknowledgement accounting on the browser matrix and collect the release bandwidth evidence."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T14": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "The suites exercised binary transport limits, slow signed status replies, and WebSocket authentication, expiry, and heartbeat behavior.",
+      "omissions": [
+        "Record the remaining malformed transport, expiration or revocation during a connection, overload and redacted-log cases."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T11": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "The current local fixtures closed member subscriptions and held responses before freeze acknowledgement. Old signed requests were rejected.",
+      "omissions": [
+        "Record the remaining downstream backlog and last-byte timing across deployment ingress, and complete the freeze I/O matrix."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T01": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "The current regression suites exercised the pinned cryptographic vectors, key-derivation parity and bundled worker operations.",
+      "omissions": [],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T04": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold",
+      "observed": "The current account and session regressions covered registration, UV, session binding, expiry, revocation and restart admission.",
+      "omissions": [],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T10": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold",
+      "observed": "Guarded freeze, publication, stage-write and cleanup fault cases ran in the current isolated suites.",
+      "omissions": [],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T15": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold with CHAFF_TEST_FULL_CAPACITY=1",
+      "observed": "Mailbox, SQLite exhaustion, full archive and bounded filesystem results are recorded by platform in the run artifact.",
+      "omissions": [
+        "Complete full archive publication, cleanup and restart and the per-device quota on NTFS and ext4."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "NTFS": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Windows Node, browser, fault, restore and capacity runs are itemized in the run artifact.",
+      "omissions": [
+        "Complete the pending NTFS capacity or browser validation."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "EXT4": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold and Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "WSL Node, browser, fault, restore and capacity runs are itemized in the run artifact.",
+      "omissions": [
+        "Complete the pending ext4 capacity validation."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "T16": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Chromium ran the device welcome, cooperative rotation, and offline emergency adoption workflow on fixture ingress.",
+      "omissions": [
+        "Repeat on the candidate deployment with the release browser and device matrix."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "BROWSER_MATRIX": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Playwright 1.65.1 Chromium workflows over fixture HTTPS",
+      "observed": "Current Chromium results and the historical Firefox and WebKit matrices are recorded.",
+      "omissions": [
+        "Complete native Safari/WebKit WebAuthn and keyboard traversal, and repeat the full supported matrix against the release deployment."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "HARDWARE_PASSKEYS": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Interactive Windows Hello passkey drill with server-side UV verification",
+      "observed": "The current loopback Windows Hello fixture was prepared. The historical pilot report records the prior server-verified hardware results.",
+      "omissions": [
+        "Capture current-revision operator-confirmed registration, sign-in and fresh Windows Hello UV."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "CADDY_FREEZE": {
+      "status": "pass",
+      "exitCode": 0,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold",
+      "observed": "Caddy 2.11.9 freeze regressions checked upstream closure and rejection of old signed requests.",
+      "omissions": [],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
     },
     "CONTROLLED_COPIES": {
       "status": "partial",
-      "exitCode": 0,
-      "platform": "Ubuntu 26.04 WSL2, installed Caddy/systemd, ext4 app and separate ext4 guard/authority volumes",
-      "runtime": "Node 26.13.1, Caddy 2.11.9, Chromium 157, Rust 1.98.1",
-      "owner": "Local production-like pilot verification",
-      "date": "2026-11-27",
-      "artifact": {
-        "path": "release-artifacts/synthetic-shkl-pilot-20261127.json",
-        "sha256": "34cb9ae0383a0f32fc5af668c852064e3492ba8544173232f8165175010d38dd"
-      },
-      "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
-      "command": "Installed pilot copy-control and isolated restore drill with ingress stopped",
-      "observed": "64 filesystem access denials, 27 denied HTTPS copy paths, stale Chaff and SWIFT copies refused before listening, and verified copies started with the continuously retained guard and authority. The live pilot restarted, retained the winning archive and checkpoint, and kept one verified copy set in private quarantine.",
+      "exitCode": null,
+      "platform": "Windows 11 NTFS and Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "node --test --test-concurrency=1 test/unit test/integration test/scaffold with separate application, guard and quarantine roots",
+      "observed": "The current isolated NTFS and ext4 restore drills validated stale and incomplete rejection and verified recovery with an independently retained guard.",
       "omissions": [
-        "Deployment operator sign-off and reproduction under the actual production storage, access and retention controls."
-      ]
+        "Repeat inventory, access denial, quarantine and recovery with the production service, proxy, backups, mounts and retention policy, then record operator sign-off."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "SUPPLY_CHAIN": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "npm ci --ignore-scripts; npm audit --omit=dev; npm audit signatures; npm audit signatures --omit=dev",
+      "observed": "The ext4 cold install and the production advisory, signature and attestation checks succeeded.",
+      "omissions": [
+        "Resolve the Playwright registry attestation response and complete license, provenance and installed artifact disposition."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "A01": {
+      "status": "open",
+      "exitCode": null,
+      "platform": "Production candidate",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Independent A01 review",
+      "observed": "Independent review evidence for the exact release has not been supplied.",
+      "omissions": [
+        "Receive the reviewer’s signed assessment for this source and evidence."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "INDEPENDENT_REVIEW": {
+      "status": "open",
+      "exitCode": null,
+      "platform": "Production candidate",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Independent review",
+      "observed": "A reviewer is available.",
+      "omissions": [
+        "Obtain the independent protocol, implementation and operational review for the actual release, including SWIFT SHKL."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "PRIVACY_RETENTION": {
+      "status": "open",
+      "exitCode": null,
+      "platform": "Production deployment",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Operator privacy and retention review",
+      "observed": "The production deployment is unavailable.",
+      "omissions": [
+        "Review policy and effective custody, access controls, backups and deletion on the production deployment."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "OPERATOR_ACCEPTANCE": {
+      "status": "open",
+      "exitCode": null,
+      "platform": "Production deployment",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Operator acceptance",
+      "observed": "Actions reproduces the pinned synthetic build.",
+      "omissions": [
+        "Obtain production operator approval for its exact deployment digest and operating controls."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      }
+    },
+    "SHKL_TRANSFERS": {
+      "status": "partial",
+      "exitCode": null,
+      "platform": "Ubuntu 26.04 WSL2 ext4",
+      "runtime": "Node 26.13.1, npm 11.20.0",
+      "command": "Playwright 1.65.1 Chromium workflows over fixture HTTPS with SWIFT and a separate checkpoint authority process",
+      "observed": "Both synthetic wallet workflows passed. Four native tests covered stale pair rejection, fail-closed startup and recovery exactly once after a lost authority acknowledgement.",
+      "omissions": [
+        "Complete the independent real-value review and production transfer and recovery drills. Attach the exact wallet, ledger and checkpoint authority delivery artifacts."
+      ],
+      "owner": "Local candidate verification",
+      "date": "2026-12-12",
+      "artifact": {
+        "path": "release-artifacts/candidate-20261212.json",
+        "sha256": "a39ab060079dfb63c31cf5c5551fe32b40074d7036b1d90a653c60eead6a1d1c"
+      },
+      "deploymentSha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed"
     }
   }
 }

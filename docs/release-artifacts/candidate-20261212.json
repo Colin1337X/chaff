@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-12",
+  "source": {
+    "revision": "680993bbb4e760205fc2b9ed424532fd1a1c127b9fb5b67d188fa3a7a4c22c26",
+    "commit": "3e0ffcd77d0b78d83e6ed68f9afdd33e4d86c73471c0e86cabf35f3ffea714c3",
+    "priorActionsRun": "https://github.com/Colin1337X/chaff/actions/runs/48936471129"
+  },
+  "scope": "Private synthetic candidate built on Windows and WSL2 with the installed pilot public pin and loopback wallet URL. Runtime drills used isolated databases and generated synthetic identities.",
+  "runtime": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.65.1",
+    "caddy": "2.11.9"
+  },
+  "deployment": {
+    "sha256": "aec2be9ff5111f08b768b4ef1182924acc7389336284d70141a403256b5ac1ed",
+    "swift": {
+      "walletUrl": "https://wallet-pilot.localhost:29444/swift-wallet.html",
+      "legacyWalletUrl": ""
+    },
+    "assets": [
+      {
+        "path": "asset-manifest.json",
+        "sha256": "468db7ffe28a7b3f45940ea791c281821c4a8e2819b1d55655a2e610f980679f"
+      },
+      {
+        "path": "index.html",
+        "sha256": "52f557ae49821c82f76721904c848a73c9dc84f24c357fd5b0a7036622dcff02"
+      },
+      {
+        "path": "styles.css",
+        "sha256": "6e011908d7633c65dc8edee33e678165cb134bf68c66a2df55d4aba8b4bca08e"
+      },
+      {
+        "path": "assets/main-Q7VRGKEQ.js",
+        "sha256": "71cb213c4ef32e2a9d2ac9479b37cb4aeb940861a75aac268d174d4ac562a1a8"
+      },
+      {
+        "path": "assets/crypto-worker-XJOPNAI2.js",
+        "sha256": "646ffee47b4d68ff60659077efae5b6ca4432b834deab7153d4a45f28841113f"
+      },
+      {
+        "path": "operator-pin.bin",
+        "sha256": "69c0f3b6a842dcb4fa4a7f3eed19317d3a2d4c52c33ec6d1d1a8e2ce917bb74f"
+      }
+    ]
+  },
+  "buildsMatchAcrossPlatforms": true,
+  "pinStartupDrill": {
+    "initialAndRestartAccepted": true,
+    "absentAndSubstitutedSeedsRejected": true
+  },
+  "javaScript": {
+    "windowsNtfs": {
+      "totals": {
+        "tests": 118,
+        "pass": 111,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 3,
+        "todo": 3
+      },
+      "tests": [
+        "✔ T15 the database mailbox rejects excess work and resumes normal admission",
+        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable",
+        "✔ T10/T11 a quarantined stale app backup cannot start against the current guard",
+        "✔ T10 abrupt service exit after an acknowledged freeze preserves the lock",
+        "✔ T10 interruption at each guarded freeze commit boundary preserves the expected startup gate",
+        "✔ T10 publication crash preserves either a frozen source or a complete winner and its deliveries",
+        "✔ T10 stage writes survive crashes at mutation and commit boundaries",
+        "✔ T10 retired reference, object, delivery and row cleanup resumes after a crash",
+        "✔ T10 expired uploads and abandoned candidates resume cleanup after a crash",
+        "✔ S09 operator restore drill keeps stale or incomplete copies offline and restores the verified current archive",
+        "✔ T11 freeze closes both member subscriptions and rejects replay of old HTTP tickets",
+        "✔ T11 Caddy serves no object from upstream writers still held when an emergency freeze commits",
+        "✔ T11 full release-matrix evidence remains open (0.1926ms) # TODO"
+      ],
+      "restore": {
+        "copyInventory": [
+          {
+            "kind": "before-freeze",
+            "bytes": 532480,
+            "sha256": "40e11b2af7e587e22fcf8a8a24e073e41fd59286ca35696264e68f0f11373961",
+            "counter": 1
+          },
+          {
+            "kind": "frozen-source",
+            "bytes": 540672,
+            "sha256": "2aa7411884e06569bd55224b67f28919a6b465fe7452cd150499ac8ffb89fcc8",
+            "counter": 2
+          },
+          {
+            "kind": "published-winner",
+            "bytes": 671744,
+            "sha256": "22dbfee74eab2fa0ebfebdfd5a73ca34e2cee8abee3765f2cf253fe5984b63ed",
+            "counter": 3
+          }
+        ],
+        "workingCopies": [
+          {
+            "kind": "reject-old-open",
+            "from": "before-freeze.db"
+          },
+          {
+            "kind": "matched-frozen",
+            "from": "frozen-source.db"
+          },
+          {
+            "kind": "reject-old-frozen",
+            "from": "frozen-source.db"
+          },
+          {
+            "kind": "reject-missing-guard",
+            "from": "published-winner.db"
+          },
+          {
+            "kind": "reject-missing-object",
+            "from": "published-winner.db"
+          },
+          {
+            "kind": "matched-winner",
+            "from": "published-winner.db"
+          }
+        ],
+        "guardCounters": [
+          1,
+          2,
+          3
+        ],
+        "separateGuardDevice": true,
+        "checkpointWhileReaderHeld": {
+          "busy": 1,
+          "log": 139,
+          "checkpointed": 126
+        },
+        "checkpointAfterStop": "ok",
+        "quarantine": "private app-only snapshots",
+        "keyMaterial": "guard-volume only",
+        "oldTickets": "locked or stale",
+        "verifiedRestoreEpochs": [
+          1,
+          2
+        ]
+      },
+      "capacity": {},
+      "freeze": {
+        "wedgedWriters": 1,
+        "appStatesAtWriterClose": [
+          1,
+          1
+        ],
+        "lastReleaseToFreezeAckMs": 81
+      }
+    },
+    "ntfsEntrypointRetry": {
+      "totals": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "tests": [],
+      "capacity": {}
+    },
+    "wslExt4": {
+      "totals": {
+        "tests": 118,
+        "pass": 112,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3,
+        "todo": 3
+      },
+      "tests": [
+        "✔ T15 the database mailbox rejects excess work and resumes normal admission",
+        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable",
+        "✔ T10/T11 a quarantined stale app backup cannot start against the current guard",
+        "✔ T10 abrupt service exit after an acknowledged freeze preserves the lock",
+        "✔ T10 interruption at each guarded freeze commit boundary preserves the expected startup gate",
+        "✔ T10 publication crash preserves either a frozen source or a complete winner and its deliveries",
+        "✔ T10 stage writes survive crashes at mutation and commit boundaries",
+        "✔ T10 retired reference, object, delivery and row cleanup resumes after a crash",
+        "✔ T10 expired uploads and abandoned candidates resume cleanup after a crash",
+        "✔ S09 operator restore drill keeps stale or incomplete copies offline and restores the verified current archive",
+        "✔ T11 freeze closes both member subscriptions and rejects replay of old HTTP tickets",
+        "✔ T11 Caddy serves no object from upstream writers still held when an emergency freeze commits",
+        "✔ T11 full release-matrix evidence remains open (0.075384ms) # TODO"
+      ],
+      "restore": {
+        "copyInventory": [
+          {
+            "kind": "before-freeze",
+            "bytes": 532480,
+            "sha256": "a719101f6a01c0802eec9e5a6a03d444782bab5f755ad30a8c84de38d1c6145f",
+            "counter": 1
+          },
+          {
+            "kind": "frozen-source",
+            "bytes": 540672,
+            "sha256": "a6c010fcc4dcaaab9cf57552db2b992bc5dd185428181c13ea2848dac0eb4f36",
+            "counter": 2
+          },
+          {
+            "kind": "published-winner",
+            "bytes": 671744,
+            "sha256": "1936418118f6992d8ba4598b55dee6481ed45d6d7ee3421d2aa7cd2ad68778ea",
+            "counter": 3
+          }
+        ],
+        "workingCopies": [
+          {
+            "kind": "reject-old-open",
+            "from": "before-freeze.db"
+          },
+          {
+            "kind": "matched-frozen",
+            "from": "frozen-source.db"
+          },
+          {
+            "kind": "reject-old-frozen",
+            "from": "frozen-source.db"
+          },
+          {
+            "kind": "reject-missing-guard",
+            "from": "published-winner.db"
+          },
+          {
+            "kind": "reject-missing-object",
+            "from": "published-winner.db"
+          },
+          {
+            "kind": "matched-winner",
+            "from": "published-winner.db"
+          }
+        ],
+        "guardCounters": [
+          1,
+          2,
+          3
+        ],
+        "separateGuardDevice": true,
+        "checkpointWhileReaderHeld": {
+          "busy": 1,
+          "log": 139,
+          "checkpointed": 126
+        },
+        "checkpointAfterStop": "ok",
+        "quarantine": "private app-only snapshots",
+        "keyMaterial": "guard-volume only",
+        "oldTickets": "locked or stale",
+        "verifiedRestoreEpochs": [
+          1,
+          2
+        ]
+      },
+      "capacity": {},
+      "freeze": {
+        "wedgedWriters": 1,
+        "appStatesAtWriterClose": [
+          1,
+          1
+        ],
+        "lastReleaseToFreezeAckMs": 31
+      }
+    }
+  },
+  "capacity": {
+    "windowsNtfs": {
+      "totals": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "cancelled": null,
+        "skipped": null,
+        "todo": null
+      },
+      "tests": [
+        "✔ T15 the database mailbox rejects excess work and resumes normal admission",
+        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable"
+      ],
+      "capacity": {}
+    },
+    "wslExt4": {
+      "totals": {
+        "tests": null,
+        "pass": null,
+        "fail": null,
+        "cancelled": null,
+        "skipped": null,
+        "todo": null
+      },
+      "tests": [
+        "✔ T15 the database mailbox rejects excess work and resumes normal admission",
+        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable"
+      ],
+      "capacity": {}
+    },
+    "windowsState": "results pending",
+    "wslState": "results pending",
+    "wslOsEnospc": true
+  },
+  "browsers": {
+    "windowsChromium": {
+      "firstRun": {
+        "passed": 7,
+        "failed": 1,
+        "skipped": 2
+      },
+      "t16Retry": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "retryAssertionTimeoutMs": 20000
+    },
+    "wslChromium": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 2
+    },
+    "nativeSafari": "Outstanding. No Mac available for platform passkeys and keyboard traversal."
+  },
+  "hardware": null,
+  "swift": {
+    "chromium": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "recovery": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "scope": "Synthetic balances in disposable databases. The fixture used a separate ledger and checkpoint authority process. It rebuilt the JavaScript wrapper for the temporary HTTPS origin with Wasm extracted from the installed pilot wallet.",
+    "pilotDeliverySha256": {
+      "bin/swift-pq-server": "ab6a5323beb317d3c81283d68db4e2004fd4ae62e02506d1592266d3fa0c4d74",
+      "bin/swift-pq-tool": "a216bf5a0d92062000a5523ca9d438164e6172c61efb77a202573aeb9c6e3a6d",
+      "wallet/swift-wallet.html": "5b382a463992cc8afdcc5cfee0e4e1393de87bdc18a7ff55ad554dc61810343a",
+      "proxy.Caddyfile": "e4ed6a56b5e174472ba62ea96e71a5074deb5d519c4f1d13dfa587ddd3595065",
+      "units/chaff-swift27-chaff.service": "d10271a8b71d358c0ded64e070cf7ced5325cfb459ee70da5b83a7db475760f4",
+      "units/chaff-swift27-ledger.service": "5388890ad398de06700bb0cc74c2d3d67e0ce0f70049bed6b95402b228c9d245",
+      "units/chaff-swift27-authority.service": "0d9d82d0cc2eb7459734b586b29c8faeb42f61603cdb1566c78f8e2c50c42eb9",
+      "units/chaff-swift27-proxy.service": "f3ce575c8c07e4cae397ea2dd216b8c05c5be1993058280c5c9a88a262f03df6",
+      "public/pilot-ca.pem": "710637996a515e597b7d39388d011f8c45fd5d5bcd3b31ce08d664bf7204448f"
+    },
+    "fixtureWasmSha256": "1e0a4b01f46f2c602d77b40572825465f2e35720f30cbf6c853995dec41a9c39"
+  },
+  "supplyChain": {
+    "coldInstall": "npm ci --ignore-scripts with an empty ext4 npm cache",
+    "productionVulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "productionSignatures": "30 verified signatures and 22 verified attestations",
+    "fullAttestations": "Registry returned a non-JSON response for @playwright/test@1.65.1.",
+    "outstanding": "Complete the dependency provenance, license and redistribution disposition."
+  },
+  "release": {
+    "productionDeployment": "Unavailable",
+    "independentReview": "Reviewer available. No completed review for this source, deployment and delivery was supplied.",
+    "approval": "Production privacy, retention, copy-control and operator acceptance require an actual deployment.",
+    "historicalPilotReport": "release-artifacts/synthetic-shkl-pilot-20261127.json",
+    "historicalPilotSource": "af0bddcbb8db8f9cb32b0716de190258bbe89fa4ff4c72330170df8f2817e05c"
+  }
+}

@@ -1,6 +1,12 @@
 # Chaff release assessment
 
-**HOLD for production, sensitive data, or redeemable SHKL.** The 2026-11-27 candidate is installed as a loopback HTTPS pilot with synthetic SHKL and a separately mounted checkpoint authority. Production startup requires a mounted guard volume, a built admission pin and evidence for the approved build. An enabled wallet also requires evidence identifying its exact delivery artifacts. Public deployment controls, independent reviews, and operator acceptance remain open. [Production candidate ledger](release-candidate-evidence.json) · [Installed SHKL pilot](synthetic-shkl-pilot.md)
+**HOLD for production, sensitive data, or redeemable SHKL.** GitHub Actions builds the current candidate with the loopback pilot’s public admission pin and synthetic SWIFT wallet URL. Production startup requires a mounted guard volume, the production installation’s admission pin, and evidence for the exact approved build and wallet delivery artifacts. Production deployment controls, independent review, and operator acceptance remain open. [Current candidate ledger](release-candidate-evidence.json) · [Installed SHKL pilot](synthetic-shkl-pilot.md)
+
+## Reproducing the candidate in Actions
+
+The stronger release job reads the repository variable `CHAFF_RELEASE_OPERATOR_PIN_B64` as the Base64-encoded public `operator.pin`. It also reads `CHAFF_RELEASE_SWIFT_WALLET_URL` and the optional `CHAFF_RELEASE_SWIFT_V1_WALLET_URL` as the build’s HTTPS wallet URLs. CI records the resulting client asset hashes. The admission signing seed stays under operator control on the deployment host.
+
+The current variables identify the synthetic pilot. When a production deployment exists, use its public pin and exact wallet URLs for the production build. Match the source revision and deployment digest to the operator’s acceptance and the reviewed wallet, ledger, and checkpoint authority artifacts. [Operator evidence procedure](../ops/README.md#evidence-ledger) · [Real-value transfer evidence](swift-transfers.md#real-value-release)
 
 The earlier private WSL2 pilot ran over loopback with synthetic data. Its copy-control sign-off and Chromium, Firefox, and Windows Hello evidence remain scoped to that pilot. That ledger verified 10 of 24 gates on its own source revision. Native WebKit/Safari coverage, other matrix cases, supply-chain disposition, and independent review remain open. [Historical pilot ledger](release-evidence.json) · [Installed pilot browser results](release-evidence.md#installed-pilot-browser-and-device-workflows) · [Remaining evidence](release-gaps.md)
 
