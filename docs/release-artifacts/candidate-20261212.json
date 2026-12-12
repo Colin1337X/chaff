@@ -282,24 +282,153 @@
       ],
       "capacity": {}
     },
+    "windowsQuota": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
     "wslExt4": {
       "totals": {
-        "tests": null,
-        "pass": null,
-        "fail": null,
-        "cancelled": null,
-        "skipped": null,
-        "todo": null
+        "tests": 118,
+        "pass": 113,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 3
       },
       "tests": [
         "✔ T15 the database mailbox rejects excess work and resumes normal admission",
-        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable"
+        "✔ T15 SQLite page exhaustion during a staged chunk leaves the source frozen and the slot retryable",
+        "✔ T15 full archive, competing migrations and sustained service capacity",
+        "✔ T15 per-device staging quota rejects overflow while the peer can still stage",
+        "✔ T10/T11 a quarantined stale app backup cannot start against the current guard",
+        "✔ T10 abrupt service exit after an acknowledged freeze preserves the lock",
+        "✔ T10 interruption at each guarded freeze commit boundary preserves the expected startup gate",
+        "✔ T10 publication crash preserves either a frozen source or a complete winner and its deliveries",
+        "✔ T10 stage writes survive crashes at mutation and commit boundaries",
+        "✔ T10 retired reference, object, delivery and row cleanup resumes after a crash",
+        "✔ T10 expired uploads and abandoned candidates resume cleanup after a crash",
+        "✔ S09 operator restore drill keeps stale or incomplete copies offline and restores the verified current archive",
+        "✔ T11 freeze closes both member subscriptions and rejects replay of old HTTP tickets",
+        "✔ T11 Caddy serves no object from upstream writers still held when an emergency freeze commits",
+        "✔ T11 full release-matrix evidence remains open (0.087837ms) # TODO"
       ],
-      "capacity": {}
+      "restore": {
+        "copyInventory": [
+          {
+            "kind": "before-freeze",
+            "bytes": 532480,
+            "sha256": "4433babf3ac982cf45109c141e83b4ac01bc89972c416ab016347ad69b0066f0",
+            "counter": 1
+          },
+          {
+            "kind": "frozen-source",
+            "bytes": 540672,
+            "sha256": "f0c0e736cabcb773283ad5d1917801ba2e6e5f3c1b3e09482789ef0c722e9239",
+            "counter": 2
+          },
+          {
+            "kind": "published-winner",
+            "bytes": 671744,
+            "sha256": "deb39835294545ea9689ab1bb229d2e3f9dffc461a469821ece016694f27e247",
+            "counter": 3
+          }
+        ],
+        "workingCopies": [
+          {
+            "kind": "reject-old-open",
+            "from": "before-freeze.db"
+          },
+          {
+            "kind": "matched-frozen",
+            "from": "frozen-source.db"
+          },
+          {
+            "kind": "reject-old-frozen",
+            "from": "frozen-source.db"
+          },
+          {
+            "kind": "reject-missing-guard",
+            "from": "published-winner.db"
+          },
+          {
+            "kind": "reject-missing-object",
+            "from": "published-winner.db"
+          },
+          {
+            "kind": "matched-winner",
+            "from": "published-winner.db"
+          }
+        ],
+        "guardCounters": [
+          1,
+          2,
+          3
+        ],
+        "separateGuardDevice": true,
+        "checkpointWhileReaderHeld": {
+          "busy": 1,
+          "log": 139,
+          "checkpointed": 126
+        },
+        "checkpointAfterStop": "ok",
+        "quarantine": "private app-only snapshots",
+        "keyMaterial": "guard-volume only",
+        "oldTickets": "locked or stale",
+        "verifiedRestoreEpochs": [
+          1,
+          2
+        ]
+      },
+      "capacity": {
+        "archive-full": {
+          "rows": 32,
+          "slots": 4106,
+          "appBytes": 275619840,
+          "walBytes": 10592552,
+          "elapsedMs": 126906,
+          "p95Ms": 20.938751,
+          "queueHighWater": 2
+        },
+        "published": {
+          "slots": 4106,
+          "appBytes": 821399552,
+          "walBytes": 20616512,
+          "elapsedMs": 1093238,
+          "p95Ms": 20.856831,
+          "queueHighWater": 3
+        },
+        "complete": {
+          "appBytes": 821399552,
+          "walBytes": 20616512,
+          "elapsedMs": 1223923,
+          "p95Ms": 20.824063,
+          "queueHighWater": 3,
+          "retiredSlots": 0,
+          "reads": 610,
+          "retained": {
+            "slots": 4106,
+            "bytes": 268435456
+          },
+          "freelist": 132820
+        }
+      },
+      "freeze": {
+        "wedgedWriters": 1,
+        "appStatesAtWriterClose": [
+          1,
+          1
+        ],
+        "lastReleaseToFreezeAckMs": 19
+      }
     },
     "windowsState": "results pending",
-    "wslState": "results pending",
-    "wslOsEnospc": true
+    "wslState": "completed",
+    "wslOsEnospc": true,
+    "wslSetupRetries": "The bounded OS ENOSPC check passed in its dedicated 32 MiB tmpfs after the combined invocation used the wrong fixture root. The entrypoint test passed with an unpinned development build."
   },
   "browsers": {
     "windowsChromium": {
@@ -323,6 +452,12 @@
     "nativeSafari": "Outstanding. No Mac available for platform passkeys and keyboard traversal."
   },
   "hardware": null,
+  "installedPilotQuarantine": {
+    "files": 3,
+    "backupReads": 3,
+    "deniedReads": 15,
+    "activeServices": 0
+  },
   "swift": {
     "chromium": {
       "passed": 2,
